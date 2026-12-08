@@ -1,41 +1,31 @@
 # IGNOU Saathi 🎓
 
-A free, Duolingo-style game that teaches **new IGNOU students** how IGNOU works – in **simple English, हिंदी and ಕನ್ನಡ**.
+A free, Duolingo-style game that explains how IGNOU **really** works – for students who have finished 12th and want the tricky parts without the fluff.
 
 **Play:** https://manojislearning.github.io/ignou-saathi/
 
-## What students learn
-| Unit | Topics |
+## Stages
+| Stage | What it covers |
 |---|---|
-| 🏛️ What is IGNOU? | Open university, Jan/July sessions, June/Dec exams, Regional Centre, study centre |
-| 📝 Admission & Samarth | Samarth portal, enrolment number, ID card, programme vs course, credits |
-| 📖 Study material | SLM books, blocks & units, eGyanKosh, counselling classes, Gyan Darshan |
-| ✍️ Assignments | TMA, front page, submission, receipts, deadlines, assignment status |
-| 🧾 Exams (TEE) | Exam form, hall ticket, date sheet, exam-day rules |
-| 🏅 Results | 30% + 70% formula, pass marks, grade card, re-evaluation, re-exam |
-| 🔁 Re-registration | Moving to next year/semester |
-| 🛡️ Help & safety | Regional Centre, iGRAM, avoiding fraud agents |
+| 🧭 How IGNOU is organised | Jan/July cycles, first TEE, max duration, RC vs Study Centre vs Exam Centre, credits, ODL vs OL |
+| 🧩 Portals & admission | Which portal does what (Samarth, exam, isms, grade card), ID card, books, soft-copy discount, registered email |
+| ✍️ Assignments | OAMS / OPMS / offline, upload rules (file name, 20 MB, signatures, no email), front page, timing, incomplete results |
+| 🧾 Exams (TEE) | Exam-form strategy, centre choice, missing courses on hall ticket, exam day, past papers |
+| 🏅 Results | 30/70 formula, separate minimum (UG 35 / PG 40), incomplete results, re-evaluation in 30 days |
+| 🔁 Re-registration & year plan | Not automatic, windows, backlogs, July-batch timeline |
+| 🛡️ Problems & safety | Escalation path, grievance meetings, iGRAM, support emails, fraud |
 
-**Level 2 · The tricky parts** (opens any time)
+## Skip what you know
+- **Placement test** – 2 questions per stage; get both right and the stage is marked done.
+- **⚡ Test out** on every stage – 5 questions, 80%+ clears the stage.
+- All lessons are open – no forced order.
 
-| Unit | Topics |
-|---|---|
-| 🗺️ The 3 centres | Regional Centre vs Study Centre vs Exam Centre |
-| 🔀 Online or offline? | Finding your mode in Samarth → Services, OAMS upload rules (file name, 20 MB, signatures, no email), OPMS |
-| 🖊️ Handwritten assignments | Download by course code, A4 paper, full front page, binding, when to submit, receipts, marks status |
-| 🗓️ Your first year | July-session timeline, re-evaluation in 30 days, soft-copy books, LMS for online-mode students |
-| 🤝 Grievances & smart help | Grievance meetings (RC Bangalore example), old papers, Kannada lectures, money-fraud warning |
+Plus scenario-based questions (MCQ, true/false, matching, ordering), XP, hearts, streaks, mixed practice, a final challenge, a glossary of IGNOU terms and official links. One HTML file, no build; progress is saved on the device.
 
-## Game features
-- Lesson path with locked/unlocked levels, XP, hearts, daily streak
-- 4 question types: multiple choice, true/false, match pairs, put steps in order
-- 🔊 Read-aloud button (uses the phone's voice) for weak readers
-- Glossary of IGNOU words, mixed practice, final test
-- Works offline after first load; progress saved on the device. One file, no build.
-
-Level 2 sources: IGNOU RC Bangalore *Post Admission Activities and Guidelines – July 2026 session* (incl. OAMS/OPMS guidelines for TEE June 2027) and student-group notes.
+## Sources
+IGNOU RC Bangalore *Post Admission Activities and Guidelines – July 2026 session* (incl. OAMS/OPMS guidelines for TEE June 2027), ignou.ac.in, and student-group notes. Dates are tentative.
 
 ## Edit content
-Level 1 lessons are in the `UNITS` array and Level 2 in `LEVEL2`, inside `index.html`. Each text is `L("English","हिंदी","ಕನ್ನಡ")`.
+All stages are in the `UNITS` array at the top of the script in `index.html`.
 
-> Not an official IGNOU app. Dates and fees change every session – always check [ignou.ac.in](https://www.ignou.ac.in).
+> Not an official IGNOU app. Always confirm dates and rules on [ignou.ac.in](https://www.ignou.ac.in).
