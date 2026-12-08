@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>IGNOU Saathi – Learn how IGNOU works</title>
+<meta name="claude:search" content="A Duolingo-style learning game that teaches new IGNOU students how the university works: Samarth portal, enrolment, study centres, assignments, exam forms, hall tickets, results and re-registration. Players follow a lesson path, answer multiple-choice, true/false, matching and ordering questions, and earn XP, hearts and streaks. Available in simple English, Hindi and Kannada with read-aloud buttons and a glossary of IGNOU words.">
+<style>:root{color-scheme:light}</style>
+<meta name="description" content="A free game that teaches new IGNOU students how IGNOU works – in simple English, Hindi and Kannada.">
+<meta name="theme-color" content="#2fa84f">
+<style>
+:root{--g:#2fa84f;--gd:#23873e;--r:#e5484d;--rd:#b8343a;--b:#1e88e5;--y:#ffb020;--ink:#1d2330;--mut:#6b7385;--line:#e3e6ee;--bg:#f6f8fb;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font-family:"Noto Sans","Noto Sans Devanagari","Noto Sans Kannada",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.45}
+button{font:inherit;cursor:pointer}
+.app{max-width:560px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;background:var(--bg)}
+.top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:2px solid var(--line);display:flex;align-items:center;gap:14px;padding:10px 16px;font-weight:700}
+.top .brand{flex:1;display:flex;align-items:center;gap:8px;color:var(--gd);font-size:19px}
+.chip{display:flex;align-items:center;gap:4px;font-size:16px}
+.main{flex:1;padding:16px 16px 96px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:2px solid var(--line);display:flex;justify-content:center;z-index:6}
+.nav .in{max-width:560px;width:100%;display:flex}
+.nav button{flex:1;border:0;background:none;padding:8px 4px 10px;font-size:13px;color:var(--mut);font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px}
+.nav button .i{font-size:24px}
+.nav button.on{color:var(--gd)}
+.unit{border-radius:18px;color:#fff;padding:14px 16px;margin:22px 0 10px;display:flex;align-items:center;gap:12px}
+.unit h2{margin:0;font-size:19px}
+.unit p{margin:2px 0 0;font-size:14px;opacity:.95}
+.unit .ui{font-size:34px}
+.path{display:flex;flex-direction:column;align-items:center;gap:14px;padding:6px 0}
+.node{width:78px;height:72px;border-radius:50%;border:0;font-size:30px;color:#fff;position:relative;box-shadow:0 7px 0 rgba(0,0,0,.22);transition:transform .08s}
+.node:active{transform:translateY(5px);box-shadow:0 2px 0 rgba(0,0,0,.22)}
+.node.lock{background:#d5d9e2 !important;color:#9aa1b0;box-shadow:0 7px 0 #b9bfcc}
+.node.done::after{content:"✓";position:absolute;right:-4px;top:-4px;background:var(--y);color:#fff;border-radius:50%;width:26px;height:26px;font-size:16px;display:flex;align-items:center;justify-content:center;border:2px solid #fff}
+.nlabel{font-size:14px;font-weight:700;color:var(--mut);margin-top:-6px;text-align:center;max-width:220px}
+.btn{display:block;width:100%;border:0;border-radius:16px;padding:15px;font-weight:800;font-size:18px;color:#fff;background:var(--g);box-shadow:0 5px 0 var(--gd);text-transform:uppercase;letter-spacing:.3px}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--gd)}
+.btn:disabled{background:#d5d9e2;box-shadow:0 5px 0 #b9bfcc;color:#8b93a3}
+.btn.red{background:var(--r);box-shadow:0 5px 0 var(--rd)}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:0 5px 0 var(--line);border:2px solid var(--line)}
+.lesson{position:fixed;inset:0;background:#fff;z-index:20;display:flex;flex-direction:column}
+.lesson .lt{max-width:560px;width:100%;margin:0 auto;display:flex;align-items:center;gap:12px;padding:14px 16px}
+.x{border:0;background:none;font-size:26px;color:var(--mut);padding:0 4px}
+.bar{flex:1;height:16px;background:var(--line);border-radius:10px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--g);border-radius:10px;transition:width .3s}
+.lbody{flex:1;overflow:auto;max-width:560px;width:100%;margin:0 auto;padding:6px 18px 20px}
+.lfoot{border-top:2px solid var(--line);padding:14px 16px 18px}
+.lfoot .in{max-width:560px;margin:0 auto}
+.lfoot.ok{background:#d7ffb8;border-color:#b6f08c}
+.lfoot.bad{background:#ffdfe0;border-color:#ffc1c3}
+.fb{font-weight:800;font-size:19px;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.lfoot.ok .fb{color:var(--gd)} .lfoot.bad .fb{color:var(--rd)}
+.fbx{font-size:15px;margin-bottom:12px}
+.qtype{font-size:14px;font-weight:800;color:var(--b);text-transform:uppercase;letter-spacing:.5px;margin:6px 0}
+.qtext{font-size:21px;font-weight:800;margin:0 0 16px;display:flex;gap:10px;align-items:flex-start}
+.say{flex:none;border:2px solid var(--line);background:#fff;border-radius:12px;width:40px;height:40px;font-size:19px}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-bottom-width:4px;border-radius:14px;padding:13px 14px;margin:0 0 10px;font-size:17px;color:var(--ink)}
+.opt.sel{border-color:#84d8ff;background:#ddf4ff;color:#1477b8}
+.opt.right{border-color:#8fd65d;background:#d7ffb8}
+.opt.wrong{border-color:#ff9aa0;background:#ffdfe0}
+.opt:disabled{cursor:default}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.match .opt{margin:0;text-align:center;font-size:15px;min-height:62px;display:flex;align-items:center;justify-content:center}
+.match .opt.gone{visibility:hidden}
+.slot{min-height:64px;border-bottom:2px solid var(--line);margin-bottom:16px;padding-bottom:8px}
+.slot .opt,.bank .opt{display:flex;gap:8px;align-items:center}
+.num{flex:none;background:var(--b);color:#fff;border-radius:50%;width:24px;height:24px;font-size:13px;display:flex;align-items:center;justify-content:center;font-weight:800}
+.learn{background:#fff;border:2px solid var(--line);border-radius:18px;padding:16px;margin:10px 0}
+.learn .tip{display:flex;gap:10px;margin:8px 0;font-size:18px}
+.learn .tip b{color:var(--gd)}
+.mascot{display:flex;gap:12px;align-items:flex-end;margin:8px 0 14px}
+.bubble{background:#fff;border:2px solid var(--line);border-radius:16px;padding:10px 12px;font-weight:700;position:relative;flex:1}
+.card{background:#fff;border:2px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
+.card h3{margin:0 0 6px}
+.stat{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;text-align:center}
+.stat div{background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px 4px;font-weight:800;font-size:22px}
+.stat small{display:block;font-size:12px;color:var(--mut);font-weight:700}
+.gl{border-bottom:1px solid var(--line);padding:12px 0}
+.gl b{font-size:18px;color:var(--gd)}
+.gl .m{margin-top:2px}
+.search{width:100%;border:2px solid var(--line);border-radius:14px;padding:12px 14px;font:inherit;margin:6px 0 4px}
+.langs{display:grid;gap:12px;margin-top:16px}
+.langs button{font-size:22px;font-weight:800;padding:18px;border-radius:16px;border:2px solid var(--line);border-bottom-width:5px;background:#fff}
+.center{text-align:center}
+.big{font-size:64px;margin:20px 0 6px}
+.links a{display:block;padding:12px 0;border-bottom:1px solid var(--line);color:var(--b);font-weight:700;text-decoration:none;word-break:break-all}
+.links a small{display:block;color:var(--mut);font-weight:400}
+.note{font-size:13px;color:var(--mut);margin-top:14px}
+.shake{animation:sh .35s}
+@keyframes sh{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.pop{animation:pp .35s}
+@keyframes pp{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<div class="nav" id="nav" hidden><div class="in">
+  <button data-t="home" class="on"><span class="i">🏠</span><span data-k="navLearn"></span></button>
+  <button data-t="practice"><span class="i">🎯</span><span data-k="navPractice"></span></button>
+  <button data-t="words"><span class="i">📖</span><span data-k="navWords"></span></button>
+  <button data-t="me"><span class="i">👤</span><span data-k="navMe"></span></button>
+</div></div>
+
+<script>
+/* ============ Text helpers ============ */
+const LANGS = {en:0, hi:1, kn:2};
+let lang = 'en';
+const T = a => Array.isArray(a) ? (a[LANGS[lang]] || a[0]) : a;
+
+const UI = {
+  navLearn:["Learn","सीखें","ಕಲಿಯಿರಿ"], navPractice:["Practice","अभ्यास","ಅಭ್ಯಾಸ"], navWords:["Words","शब्द","ಪದಗಳು"], navMe:["Me","मैं","ನಾನು"],
+  pick:["Choose your language","अपनी भाषा चुनें","ನಿಮ್ಮ ಭಾಷೆ ಆರಿಸಿ"],
+  hello:["Hi! I am Saathi. I will teach you how IGNOU works, step by step.","नमस्ते! मैं साथी हूँ। मैं आपको स्टेप-बाय-स्टेप सिखाऊँगा कि इग्नू कैसे काम करता है।","ನಮಸ್ಕಾರ! ನಾನು ಸಾಥಿ. ಇಗ್ನೋ ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ ಎಂದು ಹಂತ ಹಂತವಾಗಿ ಕಲಿಸುತ್ತೇನೆ."],
+  start:["Start","शुरू करें","ಶುರು ಮಾಡಿ"], check:["Check","जाँचें","ಪರಿಶೀಲಿಸಿ"], cont:["Continue","आगे बढ़ें","ಮುಂದುವರಿಸಿ"],
+  gotit:["I understood","समझ गया","ಅರ್ಥವಾಯಿತು"],
+  right:["Correct!","सही!","ಸರಿ!"], wrong:["Not quite","सही नहीं","ಸರಿಯಲ್ಲ"], answer:["Right answer:","सही उत्तर:","ಸರಿಯಾದ ಉತ್ತರ:"],
+  qMcq:["Choose the right answer","सही उत्तर चुनें","ಸರಿಯಾದ ಉತ್ತರ ಆರಿಸಿ"], qTf:["True or false?","सही या गलत?","ಸರಿಯೋ ತಪ್ಪೋ?"],
+  qMatch:["Tap the matching pairs","सही जोड़े मिलाएँ","ಸರಿಯಾದ ಜೋಡಿ ಮಾಡಿ"], qOrder:["Put the steps in order","स्टेप्स को सही क्रम में लगाएँ","ಹಂತಗಳನ್ನು ಸರಿಯಾದ ಕ್ರಮದಲ್ಲಿ ಇಡಿ"],
+  tapOrder:["Tap the steps from first to last.","पहले से आखिरी तक स्टेप्स पर टैप करें।","ಮೊದಲಿನಿಂದ ಕೊನೆಯವರೆಗೆ ಹಂತಗಳನ್ನು ಒತ್ತಿ."],
+  tru:["True","सही","ಸರಿ"], fal:["False","गलत","ತಪ್ಪು"],
+  learnNew:["New lesson","नया पाठ","ಹೊಸ ಪಾಠ"],
+  done:["Lesson complete!","पाठ पूरा हुआ!","ಪಾಠ ಮುಗಿಯಿತು!"], xpGot:["XP earned","XP मिले","XP ಗಳಿಸಿದಿರಿ"], acc:["Correct","सही","ಸರಿ"],
+  noHearts:["Out of hearts!","दिल खत्म हो गए!","ಹೃದಯಗಳು ಮುಗಿದವು!"], tryAgain:["No problem. Read the lesson again and try once more.","कोई बात नहीं। पाठ फिर से पढ़ें और दोबारा कोशिश करें।","ಪರವಾಗಿಲ್ಲ. ಪಾಠವನ್ನು ಮತ್ತೆ ಓದಿ, ಇನ್ನೊಮ್ಮೆ ಪ್ರಯತ್ನಿಸಿ."],
+  retry:["Try again","फिर कोशिश करें","ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ"], home:["Go home","होम पर जाएँ","ಮುಖಪುಟಕ್ಕೆ"],
+  locked:["Finish the earlier lesson first 🔒","पहले पिछला पाठ पूरा करें 🔒","ಮೊದಲು ಹಿಂದಿನ ಪಾಠ ಮುಗಿಸಿ 🔒"],
+  practiceT:["Mixed practice","मिक्स अभ्यास","ಮಿಶ್ರ ಅಭ್ಯಾಸ"], practiceD:["10 random questions from lessons you have finished. Good for revision before exams.","आपके पूरे किए पाठों से 10 रैंडम सवाल। परीक्षा से पहले दोहराने के लिए अच्छा।","ನೀವು ಮುಗಿಸಿದ ಪಾಠಗಳಿಂದ 10 ಪ್ರಶ್ನೆಗಳು. ಪರೀಕ್ಷೆಗೆ ಮುನ್ನ ಪುನರಾವರ್ತನೆಗೆ ಒಳ್ಳೆಯದು."],
+  practiceNeed:["Finish at least one lesson first.","पहले कम से कम एक पाठ पूरा करें।","ಮೊದಲು ಕನಿಷ್ಠ ಒಂದು ಪಾಠ ಮುಗಿಸಿ."],
+  finalT:["Final IGNOU test 🏆","अंतिम इग्नू टेस्ट 🏆","ಅಂತಿಮ ಇಗ್ನೋ ಪರೀಕ್ಷೆ 🏆"], finalD:["15 questions from all units. Unlocks after you finish every lesson.","सभी यूनिट से 15 सवाल। सभी पाठ पूरे करने के बाद खुलेगा।","ಎಲ್ಲಾ ಘಟಕಗಳಿಂದ 15 ಪ್ರಶ್ನೆಗಳು. ಎಲ್ಲ ಪಾಠ ಮುಗಿಸಿದ ಮೇಲೆ ತೆರೆಯುತ್ತದೆ."],
+  wordsT:["IGNOU words","इग्नू के शब्द","ಇಗ್ನೋ ಪದಗಳು"], searchP:["Search a word…","शब्द खोजें…","ಪದ ಹುಡುಕಿ…"],
+  meT:["My progress","मेरी प्रगति","ನನ್ನ ಪ್ರಗತಿ"], streak:["Day streak","दिन लगातार","ದಿನಗಳ ಸರಣಿ"], xp:["Total XP","कुल XP","ಒಟ್ಟು XP"], lessons:["Lessons","पाठ","ಪಾಠಗಳು"],
+  langT:["Language","भाषा","ಭಾಷೆ"], linksT:["Official links (only trust these)","आधिकारिक लिंक (सिर्फ इन पर भरोसा करें)","ಅಧಿಕೃತ ಲಿಂಕ್‌ಗಳು (ಇವನ್ನು ಮಾತ್ರ ನಂಬಿ)"],
+  reset:["Reset my progress","मेरी प्रगति मिटाएँ","ನನ್ನ ಪ್ರಗತಿ ಅಳಿಸಿ"], resetQ:["Delete all progress?","सारी प्रगति मिटाएँ?","ಎಲ್ಲ ಪ್ರಗತಿ ಅಳಿಸಬೇಕೆ?"],
+  disc:["This is a free learning game made by students. It is NOT an official IGNOU app. Dates and fees change every session – always check ignou.ac.in.","यह छात्रों द्वारा बनाया गया मुफ्त गेम है। यह इग्नू का आधिकारिक ऐप नहीं है। तारीखें और फीस हर सत्र में बदलती हैं – हमेशा ignou.ac.in देखें।","ಇದು ವಿದ್ಯಾರ್ಥಿಗಳು ಮಾಡಿದ ಉಚಿತ ಕಲಿಕೆ ಆಟ. ಇದು ಇಗ್ನೋದ ಅಧಿಕೃತ ಆ್ಯಪ್ ಅಲ್ಲ. ದಿನಾಂಕ, ಶುಲ್ಕ ಪ್ರತಿ ಸೆಷನ್ ಬದಲಾಗುತ್ತವೆ – ಯಾವಾಗಲೂ ignou.ac.in ನೋಡಿ."],
+  goal:["Daily goal: 1 lesson","रोज़ का लक्ष्य: 1 पाठ","ದೈನಂದಿನ ಗುರಿ: 1 ಪಾಠ"], goalDone:["Today's goal done! 🎉","आज का लक्ष्य पूरा! 🎉","ಇಂದಿನ ಗುರಿ ಮುಗಿದಿದೆ! 🎉"],
+  cheer:["Great job! Keep going 💪","बहुत बढ़िया! ऐसे ही चलते रहें 💪","ಅದ್ಭುತ! ಹೀಗೆ ಮುಂದುವರಿಸಿ 💪"],
+  allDone:["You finished everything! You now know how IGNOU works. Share this game with your friends 🙏","आपने सब पूरा कर लिया! अब आप जानते हैं इग्नू कैसे काम करता है। यह गेम दोस्तों के साथ शेयर करें 🙏","ನೀವು ಎಲ್ಲವನ್ನೂ ಮುಗಿಸಿದಿರಿ! ಇಗ್ನೋ ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ ಎಂದು ಈಗ ನಿಮಗೆ ಗೊತ್ತು. ಈ ಆಟವನ್ನು ಸ್ನೇಹಿತರಿಗೆ ಹಂಚಿ 🙏"],
+  share:["Share with friends","दोस्तों से शेयर करें","ಸ್ನೇಹಿತರಿಗೆ ಹಂಚಿ"]
+};
+
+/* ============ Course content ============ */
+const L = (en,hi,kn) => [en,hi,kn];
+const UNITS = [
+{icon:"🏛️", color:"#2fa84f", title:L("What is IGNOU?","इग्नू क्या है?","ಇಗ್ನೋ ಎಂದರೇನು?"), sub:L("Start here","यहाँ से शुरू करें","ಇಲ್ಲಿಂದ ಶುರು ಮಾಡಿ"),
+ lessons:[
+ {icon:"🏛️", title:L("Meet IGNOU","इग्नू से मिलिए","ಇಗ್ನೋ ಪರಿಚಯ"),
+  learn:[
+   L("IGNOU is a <b>government open university</b>. You study at home. You do not go to college every day.","इग्नू एक <b>सरकारी मुक्त विश्वविद्यालय</b> है। आप घर पर पढ़ते हैं। रोज़ कॉलेज नहीं जाना पड़ता।","ಇಗ್ನೋ ಒಂದು <b>ಸರ್ಕಾರಿ ಮುಕ್ತ ವಿಶ್ವವಿದ್ಯಾಲಯ</b>. ನೀವು ಮನೆಯಲ್ಲೇ ಓದುತ್ತೀರಿ. ಪ್ರತಿದಿನ ಕಾಲೇಜಿಗೆ ಹೋಗಬೇಕಿಲ್ಲ."),
+   L("IGNOU = <b>Indira Gandhi National Open University</b>. The main office (headquarters) is in New Delhi.","IGNOU = <b>इंदिरा गांधी राष्ट्रीय मुक्त विश्वविद्यालय</b>। मुख्य कार्यालय नई दिल्ली में है।","IGNOU = <b>ಇಂದಿರಾ ಗಾಂಧಿ ರಾಷ್ಟ್ರೀಯ ಮುಕ್ತ ವಿಶ್ವವಿದ್ಯಾಲಯ</b>. ಮುಖ್ಯ ಕಚೇರಿ ನವದೆಹಲಿಯಲ್ಲಿದೆ."),
+   L("An IGNOU degree is a <b>real, valid degree</b>, like other university degrees.","इग्नू की डिग्री <b>असली और मान्य</b> है, बाकी विश्वविद्यालयों की तरह।","ಇಗ್ನೋ ಪದವಿ ಇತರ ವಿಶ್ವವಿದ್ಯಾಲಯಗಳ ಪದವಿಯಂತೆ <b>ನಿಜವಾದ, ಮಾನ್ಯ ಪದವಿ</b>.")],
+  q:[
+   {t:"mcq", q:L("In IGNOU, the letter “O” means…","IGNOU में “O” का मतलब है…","IGNOU ನಲ್ಲಿ “O” ಅಂದರೆ…"), o:[L("Open","Open (मुक्त)","Open (ಮುಕ್ತ)"),L("Online only","सिर्फ ऑनलाइन","ಕೇವಲ ಆನ್‌ಲೈನ್"),L("Office","ऑफिस","ಕಚೇರಿ")], a:0},
+   {t:"tf", q:L("In IGNOU you must go to college every day.","इग्नू में रोज़ कॉलेज जाना ज़रूरी है।","ಇಗ್ನೋದಲ್ಲಿ ಪ್ರತಿದಿನ ಕಾಲೇಜಿಗೆ ಹೋಗಲೇಬೇಕು."), a:false, e:L("You mostly study at home.","आप ज़्यादातर घर पर पढ़ते हैं।","ನೀವು ಹೆಚ್ಚಾಗಿ ಮನೆಯಲ್ಲೇ ಓದುತ್ತೀರಿ.")},
+   {t:"mcq", q:L("Where is IGNOU's main office?","इग्नू का मुख्य कार्यालय कहाँ है?","ಇಗ್ನೋದ ಮುಖ್ಯ ಕಚೇರಿ ಎಲ್ಲಿದೆ?"), o:[L("New Delhi","नई दिल्ली","ನವದೆಹಲಿ"),L("Mumbai","मुंबई","ಮುಂಬೈ"),L("Bengaluru","बेंगलुरु","ಬೆಂಗಳೂರು")], a:0},
+   {t:"tf", q:L("An IGNOU degree is a valid degree.","इग्नू की डिग्री मान्य है।","ಇಗ್ನೋ ಪದವಿ ಮಾನ್ಯವಾಗಿದೆ."), a:true}
+  ]},
+ {icon:"📅", title:L("Sessions & exams","सत्र और परीक्षा","ಸೆಷನ್ ಮತ್ತು ಪರೀಕ್ಷೆ"),
+  learn:[
+   L("Admission happens <b>two times a year</b>: the <b>January</b> session and the <b>July</b> session.","दाखिला <b>साल में दो बार</b> होता है: <b>जनवरी</b> सत्र और <b>जुलाई</b> सत्र।","ಪ್ರವೇಶ <b>ವರ್ಷಕ್ಕೆ ಎರಡು ಬಾರಿ</b>: <b>ಜನವರಿ</b> ಸೆಷನ್ ಮತ್ತು <b>ಜುಲೈ</b> ಸೆಷನ್."),
+   L("Exams are called <b>TEE</b> (Term End Exam). They happen in <b>June</b> and <b>December</b>.","परीक्षा को <b>TEE</b> (टर्म एंड एग्ज़ाम) कहते हैं। ये <b>जून</b> और <b>दिसंबर</b> में होती हैं।","ಪರೀಕ್ಷೆಗೆ <b>TEE</b> (ಟರ್ಮ್ ಎಂಡ್ ಎಕ್ಸಾಮ್) ಎನ್ನುತ್ತಾರೆ. ಇವು <b>ಜೂನ್</b> ಮತ್ತು <b>ಡಿಸೆಂಬರ್</b>‌ನಲ್ಲಿ ನಡೆಯುತ್ತವೆ."),
+   L("Dates change every year. Always check <b>ignou.ac.in</b>.","तारीखें हर साल बदलती हैं। हमेशा <b>ignou.ac.in</b> देखें।","ದಿನಾಂಕಗಳು ಪ್ರತಿ ವರ್ಷ ಬದಲಾಗುತ್ತವೆ. ಯಾವಾಗಲೂ <b>ignou.ac.in</b> ನೋಡಿ.")],
+  q:[
+   {t:"mcq", q:L("IGNOU admission sessions are…","इग्नू में दाखिले के सत्र हैं…","ಇಗ್ನೋ ಪ್ರವೇಶ ಸೆಷನ್‌ಗಳು…"), o:[L("January and July","जनवरी और जुलाई","ಜನವರಿ ಮತ್ತು ಜುಲೈ"),L("March and September","मार्च और सितंबर","ಮಾರ್ಚ್ ಮತ್ತು ಸೆಪ್ಟೆಂಬರ್"),L("Only April","सिर्फ अप्रैल","ಕೇವಲ ಏಪ್ರಿಲ್")], a:0},
+   {t:"match", p:[[L("Admission","दाखिला","ಪ್ರವೇಶ"),L("January & July","जनवरी और जुलाई","ಜನವರಿ ಮತ್ತು ಜುಲೈ")],[L("TEE exam","TEE परीक्षा","TEE ಪರೀಕ್ಷೆ"),L("June & December","जून और दिसंबर","ಜೂನ್ ಮತ್ತು ಡಿಸೆಂಬರ್")],[L("Main office","मुख्य कार्यालय","ಮುಖ್ಯ ಕಚೇರಿ"),L("New Delhi","नई दिल्ली","ನವದೆಹಲಿ")]]},
+   {t:"mcq", q:L("TEE means…","TEE का मतलब है…","TEE ಅಂದರೆ…"), o:[L("Term End Exam","टर्म एंड एग्ज़ाम","ಟರ್ಮ್ ಎಂಡ್ ಎಕ್ಸಾಮ್"),L("Test Every Evening","हर शाम टेस्ट","ಪ್ರತಿ ಸಂಜೆ ಪರೀಕ್ಷೆ"),L("Total Exam Entry","कुल परीक्षा प्रवेश","ಒಟ್ಟು ಪರೀಕ್ಷಾ ಪ್ರವೇಶ")], a:0},
+   {t:"tf", q:L("Exam dates are the same every year, so no need to check.","परीक्षा की तारीखें हर साल एक जैसी होती हैं, देखने की ज़रूरत नहीं।","ಪರೀಕ್ಷಾ ದಿನಾಂಕ ಪ್ರತಿ ವರ್ಷ ಒಂದೇ, ನೋಡುವ ಅಗತ್ಯವಿಲ್ಲ."), a:false, e:L("Dates change. Check ignou.ac.in every time.","तारीखें बदलती हैं। हर बार ignou.ac.in देखें।","ದಿನಾಂಕ ಬದಲಾಗುತ್ತದೆ. ಪ್ರತಿ ಬಾರಿ ignou.ac.in ನೋಡಿ.")}
+  ]},
+ {icon:"🏢", title:L("RC and study centre","RC और अध्ययन केंद्र","RC ಮತ್ತು ಅಧ್ಯಯನ ಕೇಂದ್ರ"),
+  learn:[
+   L("<b>Regional Centre (RC)</b>: the IGNOU office for your area. Go here (or email) when you have a problem.","<b>क्षेत्रीय केंद्र (RC)</b>: आपके इलाके का इग्नू ऑफिस। कोई समस्या हो तो यहाँ जाएँ (या ईमेल करें)।","<b>ಪ್ರಾದೇಶಿಕ ಕೇಂದ್ರ (RC)</b>: ನಿಮ್ಮ ಪ್ರದೇಶದ ಇಗ್ನೋ ಕಚೇರಿ. ಸಮಸ್ಯೆ ಇದ್ದರೆ ಇಲ್ಲಿಗೆ ಹೋಗಿ (ಅಥವಾ ಇಮೇಲ್ ಮಾಡಿ)."),
+   L("<b>Learning Support Centre (LSC)</b> or <b>study centre</b>: a college near you. Classes, assignments and practicals happen here.","<b>लर्निंग सपोर्ट सेंटर (LSC)</b> या <b>अध्ययन केंद्र</b>: आपके पास का एक कॉलेज। क्लास, असाइनमेंट और प्रैक्टिकल यहीं होते हैं।","<b>ಲರ್ನಿಂಗ್ ಸಪೋರ್ಟ್ ಸೆಂಟರ್ (LSC)</b> ಅಥವಾ <b>ಅಧ್ಯಯನ ಕೇಂದ್ರ</b>: ನಿಮ್ಮ ಹತ್ತಿರದ ಒಂದು ಕಾಲೇಜು. ತರಗತಿ, ಅಸೈನ್‌ಮೆಂಟ್, ಪ್ರಾಕ್ಟಿಕಲ್ ಇಲ್ಲೇ."),
+   L("Your RC and study centre codes are on your <b>ID card</b> and <b>Samarth profile</b>.","आपके RC और अध्ययन केंद्र का कोड आपके <b>ID कार्ड</b> और <b>समर्थ प्रोफ़ाइल</b> पर होता है।","ನಿಮ್ಮ RC ಮತ್ತು ಅಧ್ಯಯನ ಕೇಂದ್ರದ ಕೋಡ್ ನಿಮ್ಮ <b>ID ಕಾರ್ಡ್</b> ಮತ್ತು <b>ಸಮರ್ಥ್ ಪ್ರೊಫೈಲ್</b>‌ನಲ್ಲಿ ಇರುತ್ತದೆ.")],
+  q:[
+   {t:"match", p:[[L("RC","RC","RC"),L("IGNOU office for your area","आपके इलाके का इग्नू ऑफिस","ನಿಮ್ಮ ಪ್ರದೇಶದ ಇಗ್ನೋ ಕಚೇರಿ")],[L("Study centre (LSC)","अध्ययन केंद्र (LSC)","ಅಧ್ಯಯನ ಕೇಂದ್ರ (LSC)"),L("College near you for classes","क्लास के लिए पास का कॉलेज","ತರಗತಿಗೆ ಹತ್ತಿರದ ಕಾಲೇಜು")],[L("Headquarters","मुख्यालय","ಮುಖ್ಯ ಕಚೇರಿ"),L("Main office in Delhi","दिल्ली में मुख्य ऑफिस","ದೆಹಲಿಯ ಮುಖ್ಯ ಕಚೇರಿ")]]},
+   {t:"mcq", q:L("You have a problem with your books not coming. Who should you contact first?","आपकी किताबें नहीं आईं। सबसे पहले किससे संपर्क करें?","ನಿಮ್ಮ ಪುಸ್ತಕಗಳು ಬಂದಿಲ್ಲ. ಮೊದಲು ಯಾರನ್ನು ಸಂಪರ್ಕಿಸಬೇಕು?"), o:[L("Your Regional Centre (RC)","अपना क्षेत्रीय केंद्र (RC)","ನಿಮ್ಮ ಪ್ರಾದೇಶಿಕ ಕೇಂದ್ರ (RC)"),L("A random agent","कोई भी एजेंट","ಯಾರೋ ಏಜೆಂಟ್"),L("Your bank","आपका बैंक","ನಿಮ್ಮ ಬ್ಯಾಂಕ್")], a:0},
+   {t:"tf", q:L("Classes and practicals happen at the study centre.","क्लास और प्रैक्टिकल अध्ययन केंद्र पर होते हैं।","ತರಗತಿ ಮತ್ತು ಪ್ರಾಕ್ಟಿಕಲ್ ಅಧ್ಯಯನ ಕೇಂದ್ರದಲ್ಲಿ ನಡೆಯುತ್ತವೆ."), a:true},
+   {t:"mcq", q:L("Where can you see your study centre code?","अध्ययन केंद्र का कोड कहाँ देखें?","ಅಧ್ಯಯನ ಕೇಂದ್ರದ ಕೋಡ್ ಎಲ್ಲಿ ನೋಡಬಹುದು?"), o:[L("ID card / Samarth profile","ID कार्ड / समर्थ प्रोफ़ाइल","ID ಕಾರ್ಡ್ / ಸಮರ್ಥ್ ಪ್ರೊಫೈಲ್"),L("Aadhaar card","आधार कार्ड","ಆಧಾರ್ ಕಾರ್ಡ್"),L("Bus ticket","बस टिकट","ಬಸ್ ಟಿಕೆಟ್")], a:0}
+  ]}
+ ]},
+{icon:"📝", color:"#1e88e5", title:L("Admission & Samarth","दाखिला और समर्थ","ಪ್ರವೇಶ ಮತ್ತು ಸಮರ್ಥ್"), sub:L("Your student account","आपका छात्र खाता","ನಿಮ್ಮ ವಿದ್ಯಾರ್ಥಿ ಖಾತೆ"),
+ lessons:[
+ {icon:"💻", title:L("Samarth portal","समर्थ पोर्टल","ಸಮರ್ಥ್ ಪೋರ್ಟಲ್"),
+  learn:[
+   L("<b>Samarth</b> is IGNOU's student website: <b>ignou.samarth.edu.in</b>","<b>समर्थ</b> इग्नू की छात्र वेबसाइट है: <b>ignou.samarth.edu.in</b>","<b>ಸಮರ್ಥ್</b> ಇಗ್ನೋದ ವಿದ್ಯಾರ್ಥಿ ವೆಬ್‌ಸೈಟ್: <b>ignou.samarth.edu.in</b>"),
+   L("Use it for <b>admission, re-registration, hall ticket</b> and your profile.","इसका उपयोग <b>दाखिला, री-रजिस्ट्रेशन, हॉल टिकट</b> और प्रोफ़ाइल के लिए करें।","<b>ಪ್ರವೇಶ, ಮರು-ನೋಂದಣಿ, ಹಾಲ್ ಟಿಕೆಟ್</b> ಮತ್ತು ಪ್ರೊಫೈಲ್‌ಗೆ ಇದನ್ನು ಬಳಸಿ."),
+   L("Write your <b>username and password</b> in a safe notebook. <b>Never</b> share your password or OTP.","अपना <b>यूज़रनेम और पासवर्ड</b> एक सुरक्षित डायरी में लिखें। पासवर्ड या OTP <b>कभी</b> किसी को न दें।","ನಿಮ್ಮ <b>ಯೂಸರ್‌ನೇಮ್ ಮತ್ತು ಪಾಸ್‌ವರ್ಡ್</b> ಸುರಕ್ಷಿತ ಪುಸ್ತಕದಲ್ಲಿ ಬರೆಯಿರಿ. ಪಾಸ್‌ವರ್ಡ್ ಅಥವಾ OTP <b>ಎಂದಿಗೂ</b> ಹಂಚಬೇಡಿ.")],
+  q:[
+   {t:"mcq", q:L("Which is the official IGNOU student portal?","इग्नू का आधिकारिक छात्र पोर्टल कौन-सा है?","ಇಗ್ನೋದ ಅಧಿಕೃತ ವಿದ್ಯಾರ್ಥಿ ಪೋರ್ಟಲ್ ಯಾವುದು?"), o:[L("ignou.samarth.edu.in","ignou.samarth.edu.in","ignou.samarth.edu.in"),L("ignou-fastpass.com","ignou-fastpass.com","ignou-fastpass.com"),L("ignouhelpagent.in","ignouhelpagent.in","ignouhelpagent.in")], a:0, e:L("Official IGNOU sites end with ignou.ac.in or samarth.edu.in.","आधिकारिक साइटें ignou.ac.in या samarth.edu.in पर खत्म होती हैं।","ಅಧಿಕೃತ ಸೈಟ್‌ಗಳು ignou.ac.in ಅಥವಾ samarth.edu.in ನಲ್ಲಿ ಕೊನೆಯಾಗುತ್ತವೆ.")},
+   {t:"tf", q:L("It is OK to send your Samarth password to an agent on WhatsApp.","व्हाट्सऐप पर एजेंट को समर्थ पासवर्ड भेजना ठीक है।","ವಾಟ್ಸ್‌ಆ್ಯಪ್‌ನಲ್ಲಿ ಏಜೆಂಟ್‌ಗೆ ಸಮರ್ಥ್ ಪಾಸ್‌ವರ್ಡ್ ಕಳುಹಿಸುವುದು ಸರಿ."), a:false, e:L("Never share your password or OTP.","पासवर्ड या OTP कभी न दें।","ಪಾಸ್‌ವರ್ಡ್ ಅಥವಾ OTP ಎಂದಿಗೂ ಹಂಚಬೇಡಿ.")},
+   {t:"order", q:L("How do you take admission?","दाखिला कैसे लेते हैं?","ಪ್ರವೇಶ ಹೇಗೆ ಪಡೆಯುವುದು?"), s:[L("Open the Samarth portal","समर्थ पोर्टल खोलें","ಸಮರ್ಥ್ ಪೋರ್ಟಲ್ ತೆರೆಯಿರಿ"),L("Register: make username & password","रजिस्टर करें: यूज़रनेम और पासवर्ड बनाएँ","ನೋಂದಣಿ: ಯೂಸರ್‌ನೇಮ್, ಪಾಸ್‌ವರ್ಡ್ ಮಾಡಿ"),L("Fill the form & upload documents","फ़ॉर्म भरें और दस्तावेज़ अपलोड करें","ಫಾರ್ಮ್ ತುಂಬಿ, ದಾಖಲೆ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ"),L("Pay the fee online","ऑनलाइन फीस भरें","ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ ಶುಲ್ಕ ಕಟ್ಟಿ"),L("Get your enrolment number","अपना एनरोलमेंट नंबर पाएँ","ನಿಮ್ಮ ಎನ್‌ರೋಲ್‌ಮೆಂಟ್ ಸಂಖ್ಯೆ ಪಡೆಯಿರಿ")]},
+   {t:"mcq", q:L("What can you do on Samarth?","समर्थ पर क्या कर सकते हैं?","ಸಮರ್ಥ್‌ನಲ್ಲಿ ಏನು ಮಾಡಬಹುದು?"), o:[L("Re-registration and hall ticket","री-रजिस्ट्रेशन और हॉल टिकट","ಮರು-ನೋಂದಣಿ ಮತ್ತು ಹಾಲ್ ಟಿಕೆಟ್"),L("Book train tickets","ट्रेन टिकट बुक करना","ರೈಲು ಟಿಕೆಟ್ ಬುಕ್ ಮಾಡುವುದು"),L("Buy exam answers","परीक्षा के उत्तर खरीदना","ಪರೀಕ್ಷಾ ಉತ್ತರ ಖರೀದಿ")], a:0}
+  ]},
+ {icon:"🪪", title:L("Enrolment number & ID","एनरोलमेंट नंबर और ID","ಎನ್‌ರೋಲ್‌ಮೆಂಟ್ ಸಂಖ್ಯೆ ಮತ್ತು ID"),
+  learn:[
+   L("After admission you get an <b>enrolment number</b>. It is your student number.","दाखिले के बाद आपको <b>एनरोलमेंट नंबर</b> मिलता है। यही आपका छात्र नंबर है।","ಪ್ರವೇಶದ ನಂತರ ನಿಮಗೆ <b>ಎನ್‌ರೋಲ್‌ಮೆಂಟ್ ಸಂಖ್ಯೆ</b> ಸಿಗುತ್ತದೆ. ಇದೇ ನಿಮ್ಮ ವಿದ್ಯಾರ್ಥಿ ಸಂಖ್ಯೆ."),
+   L("You need it <b>everywhere</b>: assignments, exam form, results, complaints.","इसकी ज़रूरत <b>हर जगह</b> है: असाइनमेंट, परीक्षा फ़ॉर्म, रिज़ल्ट, शिकायत।","ಇದು <b>ಎಲ್ಲೆಡೆ</b> ಬೇಕು: ಅಸೈನ್‌ಮೆಂಟ್, ಪರೀಕ್ಷಾ ಫಾರ್ಮ್, ಫಲಿತಾಂಶ, ದೂರು."),
+   L("Download your <b>IGNOU ID card</b>. You must take it to the exam.","अपना <b>इग्नू ID कार्ड</b> डाउनलोड करें। परीक्षा में इसे ले जाना ज़रूरी है।","ನಿಮ್ಮ <b>ಇಗ್ನೋ ID ಕಾರ್ಡ್</b> ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ. ಪರೀಕ್ಷೆಗೆ ಅದನ್ನು ತೆಗೆದುಕೊಂಡು ಹೋಗಬೇಕು.")],
+  q:[
+   {t:"mcq", q:L("Your IGNOU student number is called…","आपका इग्नू छात्र नंबर कहलाता है…","ನಿಮ್ಮ ಇಗ್ನೋ ವಿದ್ಯಾರ್ಥಿ ಸಂಖ್ಯೆಯನ್ನು ಏನೆನ್ನುತ್ತಾರೆ?"), o:[L("Enrolment number","एनरोलमेंट नंबर","ಎನ್‌ರೋಲ್‌ಮೆಂಟ್ ಸಂಖ್ಯೆ"),L("Aadhaar number","आधार नंबर","ಆಧಾರ್ ಸಂಖ್ಯೆ"),L("PIN code","पिन कोड","ಪಿನ್ ಕೋಡ್")], a:0},
+   {t:"tf", q:L("You must write your enrolment number on your assignments.","असाइनमेंट पर एनरोलमेंट नंबर लिखना ज़रूरी है।","ಅಸೈನ್‌ಮೆಂಟ್ ಮೇಲೆ ಎನ್‌ರೋಲ್‌ಮೆಂಟ್ ಸಂಖ್ಯೆ ಬರೆಯಬೇಕು."), a:true},
+   {t:"mcq", q:L("What must you carry to the exam hall?","परीक्षा हॉल में क्या ले जाना ज़रूरी है?","ಪರೀಕ್ಷಾ ಕೊಠಡಿಗೆ ಏನು ತೆಗೆದುಕೊಂಡು ಹೋಗಬೇಕು?"), o:[L("Hall ticket + IGNOU ID card","हॉल टिकट + इग्नू ID कार्ड","ಹಾಲ್ ಟಿಕೆಟ್ + ಇಗ್ನೋ ID ಕಾರ್ಡ್"),L("Only your mobile","सिर्फ मोबाइल","ಕೇವಲ ಮೊಬೈಲ್"),L("Nothing","कुछ नहीं","ಏನೂ ಬೇಡ")], a:0}
+  ]},
+ {icon:"📚", title:L("Programme, course, credit","प्रोग्राम, कोर्स, क्रेडिट","ಪ್ರೋಗ್ರಾಂ, ಕೋರ್ಸ್, ಕ್ರೆಡಿಟ್"),
+  learn:[
+   L("<b>Programme</b> = your full degree. Example: <b>BAG</b> = BA (General).","<b>प्रोग्राम</b> = आपकी पूरी डिग्री। उदाहरण: <b>BAG</b> = बीए (जनरल)।","<b>ಪ್ರೋಗ್ರಾಂ</b> = ನಿಮ್ಮ ಸಂಪೂರ್ಣ ಪದವಿ. ಉದಾ: <b>BAG</b> = ಬಿಎ (ಜನರಲ್)."),
+   L("<b>Course</b> = one subject paper. Every course has a <b>course code</b>, like <b>BEGC-131</b>.","<b>कोर्स</b> = एक विषय का पेपर। हर कोर्स का एक <b>कोर्स कोड</b> होता है, जैसे <b>BEGC-131</b>।","<b>ಕೋರ್ಸ್</b> = ಒಂದು ವಿಷಯದ ಪೇಪರ್. ಪ್ರತಿ ಕೋರ್ಸ್‌ಗೆ <b>ಕೋರ್ಸ್ ಕೋಡ್</b> ಇರುತ್ತದೆ, ಉದಾ <b>BEGC-131</b>."),
+   L("<b>Credit</b> = size of a course. 1 credit ≈ <b>30 hours</b> of study.","<b>क्रेडिट</b> = कोर्स का आकार। 1 क्रेडिट ≈ <b>30 घंटे</b> पढ़ाई।","<b>ಕ್ರೆಡಿಟ್</b> = ಕೋರ್ಸ್‌ನ ಗಾತ್ರ. 1 ಕ್ರೆಡಿಟ್ ≈ <b>30 ಗಂಟೆ</b> ಓದು."),
+   L("A bachelor's degree takes at least <b>3 years</b>, and you can take up to <b>6 years</b>.","स्नातक डिग्री में कम से कम <b>3 साल</b> लगते हैं, और आप <b>6 साल</b> तक ले सकते हैं।","ಪದವಿಗೆ ಕನಿಷ್ಠ <b>3 ವರ್ಷ</b> ಬೇಕು, ಮತ್ತು ನೀವು <b>6 ವರ್ಷ</b>ಗಳವರೆಗೆ ತೆಗೆದುಕೊಳ್ಳಬಹುದು.")],
+  q:[
+   {t:"match", p:[[L("Programme","प्रोग्राम","ಪ್ರೋಗ್ರಾಂ"),L("Full degree, e.g. BAG","पूरी डिग्री, जैसे BAG","ಸಂಪೂರ್ಣ ಪದವಿ, ಉದಾ BAG")],[L("Course","कोर्स","ಕೋರ್ಸ್"),L("One subject paper","एक विषय का पेपर","ಒಂದು ವಿಷಯದ ಪೇಪರ್")],[L("Course code","कोर्स कोड","ಕೋರ್ಸ್ ಕೋಡ್"),L("Like BEGC-131","जैसे BEGC-131","ಉದಾ BEGC-131")],[L("1 credit","1 क्रेडिट","1 ಕ್ರೆಡಿಟ್"),L("About 30 hours of study","लगभग 30 घंटे पढ़ाई","ಸುಮಾರು 30 ಗಂಟೆ ಓದು")]]},
+   {t:"tf", q:L("One programme has many courses.","एक प्रोग्राम में कई कोर्स होते हैं।","ಒಂದು ಪ್ರೋಗ್ರಾಂನಲ್ಲಿ ಹಲವು ಕೋರ್ಸ್‌ಗಳಿರುತ್ತವೆ."), a:true},
+   {t:"mcq", q:L("“BEGC-131” is a…","“BEGC-131” क्या है?","“BEGC-131” ಏನು?"), o:[L("Course code","कोर्स कोड","ಕೋರ್ಸ್ ಕೋಡ್"),L("Enrolment number","एनरोलमेंट नंबर","ಎನ್‌ರೋಲ್‌ಮೆಂಟ್ ಸಂಖ್ಯೆ"),L("Phone number","फ़ोन नंबर","ಫೋನ್ ಸಂಖ್ಯೆ")], a:0},
+   {t:"tf", q:L("If you cannot finish a BA in 3 years, you lose everything.","अगर 3 साल में बीए पूरा न हो, तो सब खत्म।","3 ವರ್ಷದಲ್ಲಿ ಬಿಎ ಮುಗಿಯದಿದ್ದರೆ ಎಲ್ಲವೂ ಹೋಗುತ್ತದೆ."), a:false, e:L("You get extra time – up to 6 years for a bachelor's degree.","आपको ज़्यादा समय मिलता है – स्नातक के लिए 6 साल तक।","ಹೆಚ್ಚು ಸಮಯ ಸಿಗುತ್ತದೆ – ಪದವಿಗೆ 6 ವರ್ಷಗಳವರೆಗೆ.")}
+  ]}
+ ]},
+{icon:"📖", color:"#8e5cf6", title:L("Study material","अध्ययन सामग्री","ಅಧ್ಯಯನ ಸಾಮಗ್ರಿ"), sub:L("Books, classes, apps","किताबें, क्लास, ऐप","ಪುಸ್ತಕ, ತರಗತಿ, ಆ್ಯಪ್"),
+ lessons:[
+ {icon:"📗", title:L("Your books","आपकी किताबें","ನಿಮ್ಮ ಪುಸ್ತಕಗಳು"),
+  learn:[
+   L("IGNOU gives study books called <b>SLM</b> (Self Learning Material).","इग्नू पढ़ाई की किताबें देता है जिन्हें <b>SLM</b> (सेल्फ लर्निंग मटीरियल) कहते हैं।","ಇಗ್ನೋ ಓದುವ ಪುಸ್ತಕಗಳನ್ನು ನೀಡುತ್ತದೆ, ಅವನ್ನು <b>SLM</b> (ಸೆಲ್ಫ್ ಲರ್ನಿಂಗ್ ಮೆಟೀರಿಯಲ್) ಎನ್ನುತ್ತಾರೆ."),
+   L("Each course has <b>Blocks</b>. Each Block has <b>Units</b>. Read unit by unit.","हर कोर्स में <b>ब्लॉक</b> होते हैं। हर ब्लॉक में <b>यूनिट</b> होती हैं। यूनिट-दर-यूनिट पढ़ें।","ಪ್ರತಿ ಕೋರ್ಸ್‌ನಲ್ಲಿ <b>ಬ್ಲಾಕ್</b>‌ಗಳಿವೆ. ಪ್ರತಿ ಬ್ಲಾಕ್‌ನಲ್ಲಿ <b>ಯೂನಿಟ್</b>‌ಗಳಿವೆ. ಯೂನಿಟ್ ಪ್ರಕಾರ ಓದಿ."),
+   L("Free PDF books are on <b>eGyanKosh</b> and the <b>IGNOU e-Content app</b>. Exam questions come from these books.","मुफ्त PDF किताबें <b>eGyanKosh</b> और <b>IGNOU e-Content ऐप</b> पर हैं। परीक्षा के सवाल इन्हीं किताबों से आते हैं।","ಉಚಿತ PDF ಪುಸ್ತಕಗಳು <b>eGyanKosh</b> ಮತ್ತು <b>IGNOU e-Content ಆ್ಯಪ್</b>‌ನಲ್ಲಿವೆ. ಪರೀಕ್ಷಾ ಪ್ರಶ್ನೆಗಳು ಈ ಪುಸ್ತಕಗಳಿಂದಲೇ.")],
+  q:[
+   {t:"mcq", q:L("Where can you read IGNOU books free online?","इग्नू की किताबें मुफ्त ऑनलाइन कहाँ पढ़ें?","ಇಗ್ನೋ ಪುಸ್ತಕಗಳನ್ನು ಉಚಿತವಾಗಿ ಆನ್‌ಲೈನ್ ಎಲ್ಲಿ ಓದಬಹುದು?"), o:[L("eGyanKosh","eGyanKosh","eGyanKosh"),L("A paid agent website","पैसे लेने वाली एजेंट वेबसाइट","ಹಣ ಕೇಳುವ ಏಜೆಂಟ್ ವೆಬ್‌ಸೈಟ್"),L("Nowhere","कहीं नहीं","ಎಲ್ಲೂ ಇಲ್ಲ")], a:0},
+   {t:"order", q:L("Put from biggest to smallest","सबसे बड़े से सबसे छोटे क्रम में लगाएँ","ದೊಡ್ಡದರಿಂದ ಚಿಕ್ಕದರವರೆಗೆ ಜೋಡಿಸಿ"), s:[L("Programme (degree)","प्रोग्राम (डिग्री)","ಪ್ರೋಗ್ರಾಂ (ಪದವಿ)"),L("Course","कोर्स","ಕೋರ್ಸ್"),L("Block","ब्लॉक","ಬ್ಲಾಕ್"),L("Unit","यूनिट","ಯೂನಿಟ್")]},
+   {t:"tf", q:L("Exam questions come from IGNOU study books.","परीक्षा के सवाल इग्नू की किताबों से आते हैं।","ಪರೀಕ್ಷಾ ಪ್ರಶ್ನೆಗಳು ಇಗ್ನೋ ಪುಸ್ತಕಗಳಿಂದ ಬರುತ್ತವೆ."), a:true},
+   {t:"mcq", q:L("SLM means…","SLM का मतलब है…","SLM ಅಂದರೆ…"), o:[L("Self Learning Material","सेल्फ लर्निंग मटीरियल","ಸೆಲ್ಫ್ ಲರ್ನಿಂಗ್ ಮೆಟೀರಿಯಲ್"),L("Student Late Mark","स्टूडेंट लेट मार्क","ಸ್ಟೂಡೆಂಟ್ ಲೇಟ್ ಮಾರ್ಕ್"),L("Single Last Month","सिंगल लास्ट मंथ","ಸಿಂಗಲ್ ಲಾಸ್ಟ್ ಮಂತ್")], a:0}
+  ]},
+ {icon:"📺", title:L("Classes, TV & groups","क्लास, टीवी और ग्रुप","ತರಗತಿ, ಟಿವಿ ಮತ್ತು ಗುಂಪುಗಳು"),
+  learn:[
+   L("<b>Counselling sessions</b> = classes at your study centre (some are online). A teacher explains the hard parts.","<b>काउंसलिंग सेशन</b> = अध्ययन केंद्र पर क्लास (कुछ ऑनलाइन)। शिक्षक कठिन हिस्से समझाते हैं।","<b>ಕೌನ್ಸೆಲಿಂಗ್ ಸೆಷನ್</b> = ಅಧ್ಯಯನ ಕೇಂದ್ರದಲ್ಲಿ ತರಗತಿ (ಕೆಲವು ಆನ್‌ಲೈನ್). ಶಿಕ್ಷಕರು ಕಠಿಣ ಭಾಗಗಳನ್ನು ವಿವರಿಸುತ್ತಾರೆ."),
+   L("<b>Gyan Darshan</b> (TV & YouTube) and <b>Gyan Vani</b> (radio) have free IGNOU lectures.","<b>ज्ञान दर्शन</b> (टीवी और यूट्यूब) और <b>ज्ञान वाणी</b> (रेडियो) पर मुफ्त इग्नू लेक्चर हैं।","<b>ಜ್ಞಾನ ದರ್ಶನ</b> (ಟಿವಿ, ಯೂಟ್ಯೂಬ್) ಮತ್ತು <b>ಜ್ಞಾನ ವಾಣಿ</b> (ರೇಡಿಯೋ)ದಲ್ಲಿ ಉಚಿತ ಇಗ್ನೋ ಪಾಠಗಳಿವೆ."),
+   L("Student WhatsApp groups help a lot. But <b>always confirm news</b> on the official website.","छात्र व्हाट्सऐप ग्रुप बहुत मदद करते हैं। पर <b>हर खबर</b> आधिकारिक वेबसाइट पर ज़रूर जाँचें।","ವಿದ್ಯಾರ್ಥಿ ವಾಟ್ಸ್‌ಆ್ಯಪ್ ಗುಂಪುಗಳು ತುಂಬಾ ಸಹಾಯ ಮಾಡುತ್ತವೆ. ಆದರೆ <b>ಪ್ರತಿ ಸುದ್ದಿಯನ್ನು</b> ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿ ಖಚಿತಪಡಿಸಿ.")],
+  q:[
+   {t:"mcq", q:L("A counselling session is…","काउंसलिंग सेशन क्या है?","ಕೌನ್ಸೆಲಿಂಗ್ ಸೆಷನ್ ಎಂದರೆ…"), o:[L("A class to help you understand","समझने में मदद के लिए क्लास","ಅರ್ಥಮಾಡಿಕೊಳ್ಳಲು ಸಹಾಯ ಮಾಡುವ ತರಗತಿ"),L("A doctor's visit","डॉक्टर के पास जाना","ವೈದ್ಯರ ಭೇಟಿ"),L("A fine","जुर्माना","ದಂಡ")], a:0},
+   {t:"match", p:[[L("Gyan Darshan","ज्ञान दर्शन","ಜ್ಞಾನ ದರ್ಶನ"),L("TV / YouTube lectures","टीवी / यूट्यूब लेक्चर","ಟಿವಿ / ಯೂಟ್ಯೂಬ್ ಪಾಠ")],[L("Gyan Vani","ज्ञान वाणी","ಜ್ಞಾನ ವಾಣಿ"),L("Radio lectures","रेडियो लेक्चर","ರೇಡಿಯೋ ಪಾಠ")],[L("eGyanKosh","eGyanKosh","eGyanKosh"),L("Free PDF books","मुफ्त PDF किताबें","ಉಚಿತ PDF ಪುಸ್ತಕ")]]},
+   {t:"tf", q:L("Everything shared in WhatsApp groups is always correct.","व्हाट्सऐप ग्रुप में जो भी आता है, हमेशा सही होता है।","ವಾಟ್ಸ್‌ಆ್ಯಪ್ ಗುಂಪಿನಲ್ಲಿ ಬರುವುದೆಲ್ಲ ಯಾವಾಗಲೂ ಸರಿ."), a:false, e:L("Check on ignou.ac.in before you believe it.","मानने से पहले ignou.ac.in पर जाँचें।","ನಂಬುವ ಮೊದಲು ignou.ac.in ನಲ್ಲಿ ನೋಡಿ.")}
+  ]}
+ ]},
+{icon:"✍️", color:"#f08c00", title:L("Assignments","असाइनमेंट","ಅಸೈನ್‌ಮೆಂಟ್"), sub:L("30% of your marks","आपके अंकों का 30%","ನಿಮ್ಮ ಅಂಕಗಳ 30%"),
+ lessons:[
+ {icon:"📄", title:L("What is an assignment?","असाइनमेंट क्या है?","ಅಸೈನ್‌ಮೆಂಟ್ ಎಂದರೇನು?"),
+  learn:[
+   L("An <b>assignment</b> (TMA – Tutor Marked Assignment) is homework questions for each course.","<b>असाइनमेंट</b> (TMA – ट्यूटर मार्क्ड असाइनमेंट) हर कोर्स के होमवर्क सवाल हैं।","<b>ಅಸೈನ್‌ಮೆಂಟ್</b> (TMA – ಟ್ಯೂಟರ್ ಮಾರ್ಕ್ಡ್ ಅಸೈನ್‌ಮೆಂಟ್) ಪ್ರತಿ ಕೋರ್ಸ್‌ನ ಮನೆಕೆಲಸ ಪ್ರಶ್ನೆಗಳು."),
+   L("Download the questions from <b>ignou.ac.in</b>. Use the questions for <b>your session</b> only.","सवाल <b>ignou.ac.in</b> से डाउनलोड करें। सिर्फ <b>अपने सत्र</b> के सवाल इस्तेमाल करें।","ಪ್ರಶ್ನೆಗಳನ್ನು <b>ignou.ac.in</b> ನಿಂದ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ. <b>ನಿಮ್ಮ ಸೆಷನ್</b>‌ನ ಪ್ರಶ್ನೆಗಳನ್ನು ಮಾತ್ರ ಬಳಸಿ."),
+   L("Write answers <b>by hand</b> in your own words. Assignment marks = <b>30%</b> of your final result.","उत्तर <b>हाथ से</b> अपने शब्दों में लिखें। असाइनमेंट के अंक = अंतिम रिज़ल्ट का <b>30%</b>।","ಉತ್ತರಗಳನ್ನು ನಿಮ್ಮ ಮಾತಿನಲ್ಲಿ <b>ಕೈಯಲ್ಲಿ</b> ಬರೆಯಿರಿ. ಅಸೈನ್‌ಮೆಂಟ್ ಅಂಕ = ಅಂತಿಮ ಫಲಿತಾಂಶದ <b>30%</b>.")],
+  q:[
+   {t:"mcq", q:L("How much of your final marks come from assignments?","अंतिम अंकों का कितना हिस्सा असाइनमेंट से आता है?","ಅಂತಿಮ ಅಂಕಗಳಲ್ಲಿ ಅಸೈನ್‌ಮೆಂಟ್‌ನ ಪಾಲು ಎಷ್ಟು?"), o:[L("30%","30%","30%"),L("70%","70%","70%"),L("0%","0%","0%")], a:0},
+   {t:"tf", q:L("You can use last session's questions. They are the same.","पिछले सत्र के सवाल चल जाएँगे, वे एक जैसे हैं।","ಹಿಂದಿನ ಸೆಷನ್ ಪ್ರಶ್ನೆಗಳನ್ನು ಬಳಸಬಹುದು, ಅವು ಒಂದೇ."), a:false, e:L("Questions change. Use your own session's questions.","सवाल बदलते हैं। अपने सत्र के सवाल ही लें।","ಪ್ರಶ್ನೆಗಳು ಬದಲಾಗುತ್ತವೆ. ನಿಮ್ಮ ಸೆಷನ್‌ನ ಪ್ರಶ್ನೆಗಳನ್ನೇ ಬಳಸಿ.")},
+   {t:"mcq", q:L("TMA means…","TMA का मतलब है…","TMA ಅಂದರೆ…"), o:[L("Tutor Marked Assignment","ट्यूटर मार्क्ड असाइनमेंट","ಟ್ಯೂಟರ್ ಮಾರ್ಕ್ಡ್ ಅಸೈನ್‌ಮೆಂಟ್"),L("Total Marks Added","टोटल मार्क्स ऐडेड","ಟೋಟಲ್ ಮಾರ್ಕ್ಸ್ ಆಡೆಡ್"),L("Test Model Answer","टेस्ट मॉडल आंसर","ಟೆಸ್ಟ್ ಮಾಡೆಲ್ ಆನ್ಸರ್")], a:0},
+   {t:"tf", q:L("Copying someone else's assignment word by word is a good idea.","किसी और का असाइनमेंट हूबहू नकल करना अच्छा है।","ಬೇರೆಯವರ ಅಸೈನ್‌ಮೆಂಟ್ ಅನ್ನು ಅಕ್ಷರಶಃ ನಕಲು ಮಾಡುವುದು ಒಳ್ಳೆಯದು."), a:false, e:L("Write in your own words. Copied work can get low or zero marks.","अपने शब्दों में लिखें। नकल पर कम या शून्य अंक मिल सकते हैं।","ನಿಮ್ಮ ಮಾತಿನಲ್ಲಿ ಬರೆಯಿರಿ. ನಕಲಿಗೆ ಕಡಿಮೆ ಅಥವಾ ಶೂನ್ಯ ಅಂಕ ಬರಬಹುದು.")}
+  ]},
+ {icon:"📤", title:L("Front page & submit","फ्रंट पेज और जमा करना","ಮುಖಪುಟ ಮತ್ತು ಸಲ್ಲಿಕೆ"),
+  learn:[
+   L("The <b>front page</b> has: your name, enrolment number, programme, course code, study centre code, address and mobile.","<b>फ्रंट पेज</b> पर: नाम, एनरोलमेंट नंबर, प्रोग्राम, कोर्स कोड, अध्ययन केंद्र कोड, पता और मोबाइल।","<b>ಮುಖಪುಟ</b>ದಲ್ಲಿ: ಹೆಸರು, ಎನ್‌ರೋಲ್‌ಮೆಂಟ್ ಸಂಖ್ಯೆ, ಪ್ರೋಗ್ರಾಂ, ಕೋರ್ಸ್ ಕೋಡ್, ಅಧ್ಯಯನ ಕೇಂದ್ರ ಕೋಡ್, ವಿಳಾಸ, ಮೊಬೈಲ್."),
+   L("Make a <b>separate file for each course</b>.","<b>हर कोर्स की अलग फ़ाइल</b> बनाएँ।","<b>ಪ್ರತಿ ಕೋರ್ಸ್‌ಗೆ ಬೇರೆ ಫೈಲ್</b> ಮಾಡಿ."),
+   L("Submit <b>before the last date</b> at your study centre (or online, if your RC says so). <b>Keep the receipt</b> safe.","<b>आखिरी तारीख से पहले</b> अध्ययन केंद्र पर जमा करें (या ऑनलाइन, अगर RC कहे)। <b>रसीद</b> संभाल कर रखें।","<b>ಕೊನೆಯ ದಿನಾಂಕದ ಮೊದಲು</b> ಅಧ್ಯಯನ ಕೇಂದ್ರದಲ್ಲಿ ಸಲ್ಲಿಸಿ (ಅಥವಾ RC ಹೇಳಿದರೆ ಆನ್‌ಲೈನ್). <b>ರಸೀದಿ</b> ಜೋಪಾನವಾಗಿಡಿ.")],
+  q:[
+   {t:"order", q:L("Steps to do an assignment","असाइनमेंट करने के स्टेप","ಅಸೈನ್‌ಮೆಂಟ್ ಮಾಡುವ ಹಂತಗಳು"), s:[L("Download this session's questions","इस सत्र के सवाल डाउनलोड करें","ಈ ಸೆಷನ್ ಪ್ರಶ್ನೆ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ"),L("Write answers by hand","हाथ से उत्तर लिखें","ಕೈಯಲ್ಲಿ ಉತ್ತರ ಬರೆಯಿರಿ"),L("Add the front page","फ्रंट पेज लगाएँ","ಮುಖಪುಟ ಸೇರಿಸಿ"),L("Submit before the last date","आखिरी तारीख से पहले जमा करें","ಕೊನೆಯ ದಿನಾಂಕದ ಮೊದಲು ಸಲ್ಲಿಸಿ"),L("Keep the receipt","रसीद संभालें","ರಸೀದಿ ಇಟ್ಟುಕೊಳ್ಳಿ")]},
+   {t:"tf", q:L("Put all courses' answers in one single file.","सारे कोर्स के उत्तर एक ही फ़ाइल में डाल दें।","ಎಲ್ಲಾ ಕೋರ್ಸ್ ಉತ್ತರಗಳನ್ನು ಒಂದೇ ಫೈಲ್‌ನಲ್ಲಿ ಇಡಿ."), a:false, e:L("One separate file for each course.","हर कोर्स की अलग फ़ाइल।","ಪ್ರತಿ ಕೋರ್ಸ್‌ಗೆ ಬೇರೆ ಫೈಲ್.")},
+   {t:"mcq", q:L("Which is NOT needed on the front page?","फ्रंट पेज पर क्या ज़रूरी नहीं है?","ಮುಖಪುಟದಲ್ಲಿ ಯಾವುದು ಬೇಕಿಲ್ಲ?"), o:[L("Your favourite film","आपकी पसंदीदा फ़िल्म","ನಿಮ್ಮ ನೆಚ್ಚಿನ ಸಿನಿಮಾ"),L("Enrolment number","एनरोलमेंट नंबर","ಎನ್‌ರೋಲ್‌ಮೆಂಟ್ ಸಂಖ್ಯೆ"),L("Course code","कोर्स कोड","ಕೋರ್ಸ್ ಕೋಡ್")], a:0},
+   {t:"mcq", q:L("After you submit, you should…","जमा करने के बाद आपको…","ಸಲ್ಲಿಸಿದ ನಂತರ ನೀವು…"), o:[L("Keep the receipt safe","रसीद संभाल कर रखें","ರಸೀದಿ ಜೋಪಾನವಾಗಿಡಿ"),L("Throw the receipt away","रसीद फेंक दें","ರಸೀದಿ ಎಸೆಯಿರಿ"),L("Forget about it","भूल जाएँ","ಮರೆತುಬಿಡಿ")], a:0}
+  ]},
+ {icon:"⏰", title:L("Deadlines & status","आखिरी तारीख और स्टेटस","ಕೊನೆಯ ದಿನಾಂಕ ಮತ್ತು ಸ್ಥಿತಿ"),
+  learn:[
+   L("Assignments must reach IGNOU <b>before the exam</b> you want to write. IGNOU announces the last date each session.","असाइनमेंट उस परीक्षा से <b>पहले</b> जमा होना चाहिए जो आप देना चाहते हैं। इग्नू हर सत्र आखिरी तारीख बताता है।","ನೀವು ಬರೆಯಬೇಕಾದ <b>ಪರೀಕ್ಷೆಗೆ ಮೊದಲು</b> ಅಸೈನ್‌ಮೆಂಟ್ ತಲುಪಬೇಕು. ಇಗ್ನೋ ಪ್ರತಿ ಸೆಷನ್ ಕೊನೆಯ ದಿನಾಂಕ ತಿಳಿಸುತ್ತದೆ."),
+   L("Late or missing assignment = your result for that course can be <b>stopped</b> (incomplete).","देर से या बिना असाइनमेंट = उस कोर्स का रिज़ल्ट <b>रुक</b> सकता है (अधूरा)।","ತಡವಾದ ಅಥವಾ ಇಲ್ಲದ ಅಸೈನ್‌ಮೆಂಟ್ = ಆ ಕೋರ್ಸ್‌ನ ಫಲಿತಾಂಶ <b>ತಡೆಯಾಗಬಹುದು</b> (ಅಪೂರ್ಣ)."),
+   L("After a few weeks, check <b>Assignment Status</b> on the IGNOU website using your enrolment number.","कुछ हफ़्तों बाद इग्नू वेबसाइट पर एनरोलमेंट नंबर से <b>असाइनमेंट स्टेटस</b> देखें।","ಕೆಲವು ವಾರಗಳ ನಂತರ ಎನ್‌ರೋಲ್‌ಮೆಂಟ್ ಸಂಖ್ಯೆ ಬಳಸಿ ಇಗ್ನೋ ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿ <b>ಅಸೈನ್‌ಮೆಂಟ್ ಸ್ಟೇಟಸ್</b> ನೋಡಿ.")],
+  q:[
+   {t:"tf", q:L("Last dates can change, so check the official website.","आखिरी तारीख बदल सकती है, इसलिए आधिकारिक वेबसाइट देखें।","ಕೊನೆಯ ದಿನಾಂಕ ಬದಲಾಗಬಹುದು, ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್ ನೋಡಿ."), a:true},
+   {t:"mcq", q:L("How do you know your assignment got marks?","कैसे पता करें कि असाइनमेंट के अंक चढ़ गए?","ಅಸೈನ್‌ಮೆಂಟ್ ಅಂಕ ಬಂದಿದೆಯೇ ಎಂದು ಹೇಗೆ ತಿಳಿಯುವುದು?"), o:[L("Check Assignment Status online","ऑनलाइन असाइनमेंट स्टेटस देखें","ಆನ್‌ಲೈನ್ ಅಸೈನ್‌ಮೆಂಟ್ ಸ್ಟೇಟಸ್ ನೋಡಿ"),L("Ask a neighbour","पड़ोसी से पूछें","ನೆರೆಯವರನ್ನು ಕೇಳಿ"),L("Wait for TV news","टीवी समाचार का इंतज़ार करें","ಟಿವಿ ಸುದ್ದಿಗೆ ಕಾಯಿರಿ")], a:0},
+   {t:"mcq", q:L("You did not submit an assignment. What can happen?","आपने असाइनमेंट जमा नहीं किया। क्या हो सकता है?","ನೀವು ಅಸೈನ್‌ಮೆಂಟ್ ಸಲ್ಲಿಸಿಲ್ಲ. ಏನಾಗಬಹುದು?"), o:[L("Result of that course stays incomplete","उस कोर्स का रिज़ल्ट अधूरा रहेगा","ಆ ಕೋರ್ಸ್ ಫಲಿತಾಂಶ ಅಪೂರ್ಣವಾಗಿರುತ್ತದೆ"),L("You get full marks","पूरे अंक मिलेंगे","ಪೂರ್ಣ ಅಂಕ ಸಿಗುತ್ತದೆ"),L("Nothing at all","कुछ नहीं होगा","ಏನೂ ಆಗುವುದಿಲ್ಲ")], a:0}
+  ]}
+ ]},
+{icon:"🧾", color:"#e5484d", title:L("Exams (TEE)","परीक्षा (TEE)","ಪರೀಕ್ಷೆ (TEE)"), sub:L("70% of your marks","आपके अंकों का 70%","ನಿಮ್ಮ ಅಂಕಗಳ 70%"),
+ lessons:[
+ {icon:"🖊️", title:L("Exam form","परीक्षा फ़ॉर्म","ಪರೀಕ್ಷಾ ಫಾರ್ಮ್"),
+  learn:[
+   L("Before every TEE you must fill the <b>exam form</b> online and pay the exam fee for each course.","हर TEE से पहले ऑनलाइन <b>परीक्षा फ़ॉर्म</b> भरें और हर कोर्स की फीस दें।","ಪ್ರತಿ TEE ಮೊದಲು ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ <b>ಪರೀಕ್ಷಾ ಫಾರ್ಮ್</b> ತುಂಬಿ, ಪ್ರತಿ ಕೋರ್ಸ್‌ಗೆ ಶುಲ್ಕ ಕಟ್ಟಿ."),
+   L("<b>No exam form = no exam.</b> After the last date there is a late fee, then it closes.","<b>फ़ॉर्म नहीं = परीक्षा नहीं।</b> आखिरी तारीख के बाद लेट फीस लगती है, फिर बंद।","<b>ಫಾರ್ಮ್ ಇಲ್ಲ = ಪರೀಕ್ಷೆ ಇಲ್ಲ.</b> ಕೊನೆಯ ದಿನಾಂಕದ ನಂತರ ತಡ ಶುಲ್ಕ, ಆಮೇಲೆ ಮುಚ್ಚುತ್ತದೆ."),
+   L("Choose only the courses you are ready for. You can write the others in the next TEE.","सिर्फ वही कोर्स चुनें जिनके लिए आप तैयार हैं। बाकी अगली TEE में दे सकते हैं।","ನೀವು ಸಿದ್ಧವಿರುವ ಕೋರ್ಸ್‌ಗಳನ್ನು ಮಾತ್ರ ಆರಿಸಿ. ಉಳಿದವನ್ನು ಮುಂದಿನ TEE ಯಲ್ಲಿ ಬರೆಯಬಹುದು.")],
+  q:[
+   {t:"tf", q:L("Without the exam form you can still write the exam.","फ़ॉर्म भरे बिना भी परीक्षा दे सकते हैं।","ಫಾರ್ಮ್ ಇಲ್ಲದೆಯೂ ಪರೀಕ್ಷೆ ಬರೆಯಬಹುದು."), a:false},
+   {t:"order", q:L("Order the exam steps","परीक्षा के स्टेप क्रम में लगाएँ","ಪರೀಕ್ಷೆಯ ಹಂತಗಳನ್ನು ಕ್ರಮದಲ್ಲಿ ಇಡಿ"), s:[L("Fill the exam form","परीक्षा फ़ॉर्म भरें","ಪರೀಕ್ಷಾ ಫಾರ್ಮ್ ತುಂಬಿ"),L("Pay the exam fee","परीक्षा फीस भरें","ಪರೀಕ್ಷಾ ಶುಲ್ಕ ಕಟ್ಟಿ"),L("Download the hall ticket","हॉल टिकट डाउनलोड करें","ಹಾಲ್ ಟಿಕೆಟ್ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ"),L("Write the exam","परीक्षा दें","ಪರೀಕ್ಷೆ ಬರೆಯಿರಿ"),L("Check the result","रिज़ल्ट देखें","ಫಲಿತಾಂಶ ನೋಡಿ")]},
+   {t:"mcq", q:L("You missed the normal last date. What now?","सामान्य आखिरी तारीख निकल गई। अब?","ಸಾಮಾನ್ಯ ಕೊನೆಯ ದಿನಾಂಕ ಮುಗಿದಿದೆ. ಈಗ?"), o:[L("Apply quickly with late fee (if still open)","लेट फीस के साथ जल्दी भरें (अगर खुला हो)","ತಡ ಶುಲ್ಕದೊಂದಿಗೆ ಬೇಗ ಅರ್ಜಿ ಹಾಕಿ (ತೆರೆದಿದ್ದರೆ)"),L("Just go to the exam centre","सीधे परीक्षा केंद्र चले जाएँ","ನೇರವಾಗಿ ಪರೀಕ್ಷಾ ಕೇಂದ್ರಕ್ಕೆ ಹೋಗಿ"),L("Pay an agent","एजेंट को पैसे दें","ಏಜೆಂಟ್‌ಗೆ ಹಣ ಕೊಡಿ")], a:0}
+  ]},
+ {icon:"🎫", title:L("Hall ticket","हॉल टिकट","ಹಾಲ್ ಟಿಕೆಟ್"),
+  learn:[
+   L("The <b>hall ticket</b> (admit card) comes online about 1–2 weeks before the exam. Download it from <b>Samarth</b>.","<b>हॉल टिकट</b> (एडमिट कार्ड) परीक्षा से लगभग 1–2 हफ़्ते पहले ऑनलाइन आता है। <b>समर्थ</b> से डाउनलोड करें।","<b>ಹಾಲ್ ಟಿಕೆಟ್</b> (ಅಡ್ಮಿಟ್ ಕಾರ್ಡ್) ಪರೀಕ್ಷೆಗೆ ಸುಮಾರು 1–2 ವಾರ ಮೊದಲು ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ ಬರುತ್ತದೆ. <b>ಸಮರ್ಥ್</b>‌ನಿಂದ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ."),
+   L("Check your <b>name, photo, course codes, exam centre</b> and dates. Something missing? Tell your RC <b>at once</b>.","अपना <b>नाम, फ़ोटो, कोर्स कोड, परीक्षा केंद्र</b> और तारीखें जाँचें। कुछ गायब है? <b>तुरंत</b> RC को बताएँ।","ನಿಮ್ಮ <b>ಹೆಸರು, ಫೋಟೋ, ಕೋರ್ಸ್ ಕೋಡ್, ಪರೀಕ್ಷಾ ಕೇಂದ್ರ</b>, ದಿನಾಂಕ ಪರಿಶೀಲಿಸಿ. ಏನಾದರೂ ಇಲ್ಲವೇ? <b>ತಕ್ಷಣ</b> RC ಗೆ ತಿಳಿಸಿ."),
+   L("The <b>date sheet</b> tells which course exam is on which day.","<b>डेट शीट</b> बताती है कि किस कोर्स की परीक्षा किस दिन है।","<b>ಡೇಟ್ ಶೀಟ್</b> ಯಾವ ಕೋರ್ಸ್ ಪರೀಕ್ಷೆ ಯಾವ ದಿನ ಎಂದು ಹೇಳುತ್ತದೆ.")],
+  q:[
+   {t:"mcq", q:L("Another name for hall ticket is…","हॉल टिकट का दूसरा नाम है…","ಹಾಲ್ ಟಿಕೆಟ್‌ನ ಇನ್ನೊಂದು ಹೆಸರು…"), o:[L("Admit card","एडमिट कार्ड","ಅಡ್ಮಿಟ್ ಕಾರ್ಡ್"),L("Grade card","ग्रेड कार्ड","ಗ್ರೇಡ್ ಕಾರ್ಡ್"),L("Ration card","राशन कार्ड","ರೇಷನ್ ಕಾರ್ಡ್")], a:0},
+   {t:"match", p:[[L("Hall ticket","हॉल टिकट","ಹಾಲ್ ಟಿಕೆಟ್"),L("Permission to enter the exam","परीक्षा में प्रवेश की अनुमति","ಪರೀಕ್ಷೆಗೆ ಪ್ರವೇಶ ಅನುಮತಿ")],[L("Date sheet","डेट शीट","ಡೇಟ್ ಶೀಟ್"),L("List of exam dates","परीक्षा तारीखों की सूची","ಪರೀಕ್ಷಾ ದಿನಾಂಕಗಳ ಪಟ್ಟಿ")],[L("Exam centre","परीक्षा केंद्र","ಪರೀಕ್ಷಾ ಕೇಂದ್ರ"),L("Place where you write","जहाँ आप परीक्षा देते हैं","ನೀವು ಬರೆಯುವ ಸ್ಥಳ")]]},
+   {t:"tf", q:L("A course is missing on your hall ticket. You should tell the RC immediately.","हॉल टिकट पर एक कोर्स गायब है। तुरंत RC को बताना चाहिए।","ಹಾಲ್ ಟಿಕೆಟ್‌ನಲ್ಲಿ ಒಂದು ಕೋರ್ಸ್ ಇಲ್ಲ. ತಕ್ಷಣ RC ಗೆ ತಿಳಿಸಬೇಕು."), a:true}
+  ]},
+ {icon:"🏫", title:L("Exam day","परीक्षा का दिन","ಪರೀಕ್ಷೆಯ ದಿನ"),
+  learn:[
+   L("Carry <b>hall ticket + IGNOU ID card + pens</b>. Reach the centre <b>early</b>.","<b>हॉल टिकट + इग्नू ID कार्ड + पेन</b> ले जाएँ। केंद्र पर <b>जल्दी</b> पहुँचें।","<b>ಹಾಲ್ ಟಿಕೆಟ್ + ಇಗ್ನೋ ID ಕಾರ್ಡ್ + ಪೆನ್</b> ತೆಗೆದುಕೊಳ್ಳಿ. ಕೇಂದ್ರಕ್ಕೆ <b>ಬೇಗ</b> ತಲುಪಿ."),
+   L("Write your <b>enrolment number and course code</b> correctly on the answer book.","उत्तर पुस्तिका पर <b>एनरोलमेंट नंबर और कोर्स कोड</b> सही लिखें।","ಉತ್ತರ ಪತ್ರಿಕೆಯಲ್ಲಿ <b>ಎನ್‌ರೋಲ್‌ಮೆಂಟ್ ಸಂಖ್ಯೆ ಮತ್ತು ಕೋರ್ಸ್ ಕೋಡ್</b> ಸರಿಯಾಗಿ ಬರೆಯಿರಿ."),
+   L("<b>No mobile phones</b> in the hall. Read the instructions on the question paper. Simple English is fine – content matters most.","हॉल में <b>मोबाइल नहीं</b>। प्रश्नपत्र के निर्देश पढ़ें। सरल अंग्रेज़ी चलेगी – सामग्री सबसे ज़रूरी है।","ಕೊಠಡಿಯಲ್ಲಿ <b>ಮೊಬೈಲ್ ಬೇಡ</b>. ಪ್ರಶ್ನೆಪತ್ರಿಕೆಯ ಸೂಚನೆ ಓದಿ. ಸರಳ ಇಂಗ್ಲಿಷ್ ಸಾಕು – ವಿಷಯವೇ ಮುಖ್ಯ.")],
+  q:[
+   {t:"tf", q:L("You can keep your mobile phone with you in the exam hall.","परीक्षा हॉल में मोबाइल साथ रख सकते हैं।","ಪರೀಕ್ಷಾ ಕೊಠಡಿಯಲ್ಲಿ ಮೊಬೈಲ್ ಇಟ್ಟುಕೊಳ್ಳಬಹುದು."), a:false},
+   {t:"mcq", q:L("What must you write correctly on the answer book?","उत्तर पुस्तिका पर क्या सही लिखना ज़रूरी है?","ಉತ್ತರ ಪತ್ರಿಕೆಯಲ್ಲಿ ಏನು ಸರಿಯಾಗಿ ಬರೆಯಬೇಕು?"), o:[L("Enrolment number & course code","एनरोलमेंट नंबर और कोर्स कोड","ಎನ್‌ರೋಲ್‌ಮೆಂಟ್ ಸಂಖ್ಯೆ ಮತ್ತು ಕೋರ್ಸ್ ಕೋಡ್"),L("Your WhatsApp status","आपका व्हाट्सऐप स्टेटस","ನಿಮ್ಮ ವಾಟ್ಸ್‌ಆ್ಯಪ್ ಸ್ಟೇಟಸ್"),L("Your friend's name","दोस्त का नाम","ಸ್ನೇಹಿತನ ಹೆಸರು")], a:0},
+   {t:"tf", q:L("You need perfect English to pass. Simple words will fail you.","पास होने के लिए परफेक्ट अंग्रेज़ी चाहिए। सरल शब्दों से फेल हो जाएँगे।","ಪಾಸಾಗಲು ಪರಿಪೂರ್ಣ ಇಂಗ್ಲಿಷ್ ಬೇಕು. ಸರಳ ಪದಗಳಿಂದ ಫೇಲ್."), a:false, e:L("Clear, simple answers with the right points are good.","सही पॉइंट्स के साथ साफ़, सरल उत्तर अच्छे हैं।","ಸರಿಯಾದ ಅಂಶಗಳಿರುವ ಸ್ಪಷ್ಟ, ಸರಳ ಉತ್ತರಗಳು ಒಳ್ಳೆಯವು.")}
+  ]}
+ ]},
+{icon:"🏅", color:"#0e9f8f", title:L("Results & grade card","रिज़ल्ट और ग्रेड कार्ड","ಫಲಿತಾಂಶ ಮತ್ತು ಗ್ರೇಡ್ ಕಾರ್ಡ್"), sub:L("Did I pass?","क्या मैं पास हुआ?","ನಾನು ಪಾಸಾದೆನೇ?"),
+ lessons:[
+ {icon:"🧮", title:L("How marks are counted","अंक कैसे गिने जाते हैं","ಅಂಕ ಹೇಗೆ ಲೆಕ್ಕ"),
+  learn:[
+   L("Final marks = <b>30% of assignment</b> + <b>70% of exam</b>.","अंतिम अंक = <b>असाइनमेंट का 30%</b> + <b>परीक्षा का 70%</b>।","ಅಂತಿಮ ಅಂಕ = <b>ಅಸೈನ್‌ಮೆಂಟ್‌ನ 30%</b> + <b>ಪರೀಕ್ಷೆಯ 70%</b>."),
+   L("Example: assignment 80, exam 60 → 80×0.3 = 24, 60×0.7 = 42 → <b>66</b>.","उदाहरण: असाइनमेंट 80, परीक्षा 60 → 80×0.3 = 24, 60×0.7 = 42 → <b>66</b>।","ಉದಾ: ಅಸೈನ್‌ಮೆಂಟ್ 80, ಪರೀಕ್ಷೆ 60 → 80×0.3 = 24, 60×0.7 = 42 → <b>66</b>."),
+   L("To pass a course in UG (BA, BCom, BSc) you need at least <b>35 in assignment AND 35 in exam</b>, separately. For PG (MA, MCom) it is <b>40</b>. Check your programme guide.","UG (बीए, बीकॉम, बीएससी) में पास होने के लिए <b>असाइनमेंट में 35 और परीक्षा में 35</b>, अलग-अलग चाहिए। PG (एमए, एमकॉम) में <b>40</b>। अपनी प्रोग्राम गाइड देखें।","UG (ಬಿಎ, ಬಿಕಾಂ, ಬಿಎಸ್ಸಿ) ಕೋರ್ಸ್ ಪಾಸಾಗಲು <b>ಅಸೈನ್‌ಮೆಂಟ್‌ನಲ್ಲಿ 35 ಮತ್ತು ಪರೀಕ್ಷೆಯಲ್ಲಿ 35</b>, ಬೇರೆಬೇರೆಯಾಗಿ ಬೇಕು. PG (ಎಂಎ, ಎಂಕಾಂ) ಗೆ <b>40</b>. ನಿಮ್ಮ ಪ್ರೋಗ್ರಾಂ ಗೈಡ್ ನೋಡಿ.")],
+  q:[
+   {t:"mcq", q:L("Assignment 70, exam 50. Final marks?","असाइनमेंट 70, परीक्षा 50। अंतिम अंक?","ಅಸೈನ್‌ಮೆಂಟ್ 70, ಪರೀಕ್ಷೆ 50. ಅಂತಿಮ ಅಂಕ?"), o:[L("56","56","56"),L("60","60","60"),L("120","120","120")], a:0, e:L("70×0.3 = 21, 50×0.7 = 35 → 21 + 35 = 56","70×0.3 = 21, 50×0.7 = 35 → 21 + 35 = 56","70×0.3 = 21, 50×0.7 = 35 → 21 + 35 = 56")},
+   {t:"tf", q:L("In a BA course, you need at least 35 in the assignment and 35 in the exam, separately.","बीए के कोर्स में असाइनमेंट और परीक्षा दोनों में अलग-अलग कम से कम 35 चाहिए।","ಬಿಎ ಕೋರ್ಸ್‌ನಲ್ಲಿ ಅಸೈನ್‌ಮೆಂಟ್ ಮತ್ತು ಪರೀಕ್ಷೆ ಎರಡರಲ್ಲೂ ಬೇರೆಬೇರೆಯಾಗಿ ಕನಿಷ್ಠ 35 ಬೇಕು."), a:true},
+   {t:"mcq", q:L("How much do exam (TEE) marks count?","परीक्षा (TEE) के अंक कितने गिने जाते हैं?","ಪರೀಕ್ಷೆ (TEE) ಅಂಕ ಎಷ್ಟು ಲೆಕ್ಕ?"), o:[L("70%","70%","70%"),L("30%","30%","30%"),L("100%","100%","100%")], a:0},
+   {t:"mcq", q:L("BA student: assignment 90, exam 30. Pass or not?","बीए छात्र: असाइनमेंट 90, परीक्षा 30। पास या नहीं?","ಬಿಎ ವಿದ್ಯಾರ್ಥಿ: ಅಸೈನ್‌ಮೆಂಟ್ 90, ಪರೀಕ್ಷೆ 30. ಪಾಸಾ?"), o:[L("Not passed – exam is below 35","पास नहीं – परीक्षा 35 से कम","ಪಾಸಾಗಿಲ್ಲ – ಪರೀಕ್ಷೆ 35 ಕ್ಕಿಂತ ಕಡಿಮೆ"),L("Passed – total is good","पास – कुल अच्छा है","ಪಾಸ್ – ಒಟ್ಟು ಚೆನ್ನಾಗಿದೆ")], a:0, e:L("Each part needs 35 on its own. Write the exam again next TEE.","हर हिस्से में अलग से 35 चाहिए। अगली TEE में फिर से परीक्षा दें।","ಪ್ರತಿ ಭಾಗಕ್ಕೂ ಪ್ರತ್ಯೇಕವಾಗಿ 35 ಬೇಕು. ಮುಂದಿನ TEE ಯಲ್ಲಿ ಮತ್ತೆ ಬರೆಯಿರಿ.")}
+  ]},
+ {icon:"📊", title:L("Grade card & re-exam","ग्रेड कार्ड और दोबारा परीक्षा","ಗ್ರೇಡ್ ಕಾರ್ಡ್ ಮತ್ತು ಮರುಪರೀಕ್ಷೆ"),
+  learn:[
+   L("Results come on <b>ignou.ac.in</b>. Enter your enrolment number.","रिज़ल्ट <b>ignou.ac.in</b> पर आता है। अपना एनरोलमेंट नंबर डालें।","ಫಲಿತಾಂಶ <b>ignou.ac.in</b> ನಲ್ಲಿ ಬರುತ್ತದೆ. ನಿಮ್ಮ ಎನ್‌ರೋಲ್‌ಮೆಂಟ್ ಸಂಖ್ಯೆ ಹಾಕಿ."),
+   L("The <b>grade card</b> shows all your marks, course by course. Check it after every result.","<b>ग्रेड कार्ड</b> में हर कोर्स के सारे अंक दिखते हैं। हर रिज़ल्ट के बाद इसे देखें।","<b>ಗ್ರೇಡ್ ಕಾರ್ಡ್</b> ಪ್ರತಿ ಕೋರ್ಸ್‌ನ ಎಲ್ಲಾ ಅಂಕ ತೋರಿಸುತ್ತದೆ. ಪ್ರತಿ ಫಲಿತಾಂಶದ ನಂತರ ನೋಡಿ."),
+   L("Failed a course? <b>Don't worry.</b> Fill the exam form again and write it in the next TEE. Unhappy with marks? Apply for <b>re-evaluation</b> on time.","किसी कोर्स में फेल? <b>चिंता न करें।</b> फिर से फ़ॉर्म भरें और अगली TEE में दें। अंकों से नाखुश? समय पर <b>पुनर्मूल्यांकन</b> के लिए आवेदन करें।","ಕೋರ್ಸ್ ಫೇಲ್? <b>ಚಿಂತೆ ಬೇಡ.</b> ಮತ್ತೆ ಫಾರ್ಮ್ ತುಂಬಿ ಮುಂದಿನ TEE ಯಲ್ಲಿ ಬರೆಯಿರಿ. ಅಂಕ ಇಷ್ಟವಿಲ್ಲವೇ? ಸಮಯಕ್ಕೆ <b>ಮರುಮೌಲ್ಯಮಾಪನ</b>ಕ್ಕೆ ಅರ್ಜಿ ಹಾಕಿ.")],
+  q:[
+   {t:"tf", q:L("If you fail one course, you must leave IGNOU.","एक कोर्स में फेल होने पर इग्नू छोड़ना पड़ता है।","ಒಂದು ಕೋರ್ಸ್ ಫೇಲ್ ಆದರೆ ಇಗ್ನೋ ಬಿಡಬೇಕು."), a:false, e:L("Just write it again in the next TEE.","बस अगली TEE में फिर से दें।","ಮುಂದಿನ TEE ಯಲ್ಲಿ ಮತ್ತೆ ಬರೆಯಿರಿ ಅಷ್ಟೇ.")},
+   {t:"mcq", q:L("Where can you see all your marks course by course?","हर कोर्स के अंक एक जगह कहाँ देखें?","ಪ್ರತಿ ಕೋರ್ಸ್ ಅಂಕ ಒಂದೇ ಕಡೆ ಎಲ್ಲಿ ನೋಡಬಹುದು?"), o:[L("Grade card","ग्रेड कार्ड","ಗ್ರೇಡ್ ಕಾರ್ಡ್"),L("Hall ticket","हॉल टिकट","ಹಾಲ್ ಟಿಕೆಟ್"),L("ID card","ID कार्ड","ID ಕಾರ್ಡ್")], a:0},
+   {t:"match", p:[[L("Grade card","ग्रेड कार्ड","ಗ್ರೇಡ್ ಕಾರ್ಡ್"),L("All your marks","आपके सारे अंक","ನಿಮ್ಮ ಎಲ್ಲಾ ಅಂಕ")],[L("Re-evaluation","पुनर्मूल्यांकन","ಮರುಮೌಲ್ಯಮಾಪನ"),L("Checking your paper again","पेपर दोबारा जाँचना","ಪೇಪರ್ ಮತ್ತೆ ಪರಿಶೀಲನೆ")],[L("Failed course","फेल कोर्स","ಫೇಲ್ ಕೋರ್ಸ್"),L("Write it in next TEE","अगली TEE में दें","ಮುಂದಿನ TEE ಯಲ್ಲಿ ಬರೆಯಿರಿ")]]}
+  ]}
+ ]},
+{icon:"🔁", color:"#c2410c", title:L("Re-registration","री-रजिस्ट्रेशन","ಮರು-ನೋಂದಣಿ"), sub:L("Next year / semester","अगला साल / सेमेस्टर","ಮುಂದಿನ ವರ್ಷ / ಸೆಮಿಸ್ಟರ್"),
+ lessons:[
+ {icon:"🔁", title:L("Go to the next year","अगले साल में जाएँ","ಮುಂದಿನ ವರ್ಷಕ್ಕೆ ಹೋಗಿ"),
+  learn:[
+   L("After year 1 (or semester 1), you must <b>re-register</b> for the next one. It does <b>not</b> happen automatically.","पहले साल (या सेमेस्टर) के बाद अगले के लिए <b>री-रजिस्ट्रेशन</b> करना ज़रूरी है। यह अपने आप <b>नहीं</b> होता।","ಮೊದಲ ವರ್ಷ (ಅಥವಾ ಸೆಮಿಸ್ಟರ್) ನಂತರ ಮುಂದಿನದಕ್ಕೆ <b>ಮರು-ನೋಂದಣಿ</b> ಮಾಡಲೇಬೇಕು. ಇದು ತಾನಾಗಿ <b>ಆಗುವುದಿಲ್ಲ</b>."),
+   L("Do it on <b>Samarth</b> and pay the fee online. Windows usually open around <b>Dec–Jan</b> (January session) and <b>May–June</b> (July session).","यह <b>समर्थ</b> पर करें और ऑनलाइन फीस भरें। आमतौर पर <b>दिसंबर–जनवरी</b> (जनवरी सत्र) और <b>मई–जून</b> (जुलाई सत्र) में खुलता है।","ಇದನ್ನು <b>ಸಮರ್ಥ್</b>‌ನಲ್ಲಿ ಮಾಡಿ, ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ ಶುಲ್ಕ ಕಟ್ಟಿ. ಸಾಮಾನ್ಯವಾಗಿ <b>ಡಿಸೆಂಬರ್–ಜನವರಿ</b> (ಜನವರಿ ಸೆಷನ್) ಮತ್ತು <b>ಮೇ–ಜೂನ್</b> (ಜುಲೈ ಸೆಷನ್)‌ನಲ್ಲಿ ತೆರೆಯುತ್ತದೆ."),
+   L("No re-registration = <b>no new books</b> and <b>no exams</b> for the next year's courses.","री-रजिस्ट्रेशन नहीं = अगले साल के कोर्स की <b>किताबें नहीं</b> और <b>परीक्षा नहीं</b>।","ಮರು-ನೋಂದಣಿ ಇಲ್ಲ = ಮುಂದಿನ ವರ್ಷದ ಕೋರ್ಸ್‌ಗಳಿಗೆ <b>ಪುಸ್ತಕ ಇಲ್ಲ</b>, <b>ಪರೀಕ್ಷೆ ಇಲ್ಲ</b>.")],
+  q:[
+   {t:"tf", q:L("Re-registration happens automatically.","री-रजिस्ट्रेशन अपने आप हो जाता है।","ಮರು-ನೋಂದಣಿ ತಾನಾಗಿ ಆಗುತ್ತದೆ."), a:false},
+   {t:"mcq", q:L("Where do you re-register?","री-रजिस्ट्रेशन कहाँ करें?","ಮರು-ನೋಂದಣಿ ಎಲ್ಲಿ ಮಾಡಬೇಕು?"), o:[L("Samarth portal","समर्थ पोर्टल","ಸಮರ್ಥ್ ಪೋರ್ಟಲ್"),L("Post office","डाकघर","ಅಂಚೆ ಕಚೇರಿ"),L("Any shop","कोई भी दुकान","ಯಾವುದೇ ಅಂಗಡಿ")], a:0},
+   {t:"order", q:L("Steps to re-register","री-रजिस्ट्रेशन के स्टेप","ಮರು-ನೋಂದಣಿ ಹಂತಗಳು"), s:[L("Log in to Samarth","समर्थ पर लॉग इन करें","ಸಮರ್ಥ್‌ಗೆ ಲಾಗಿನ್ ಆಗಿ"),L("Choose next year's courses","अगले साल के कोर्स चुनें","ಮುಂದಿನ ವರ್ಷದ ಕೋರ್ಸ್ ಆರಿಸಿ"),L("Pay the fee online","ऑनलाइन फीस भरें","ಆನ್‌ಲೈನ್ ಶುಲ್ಕ ಕಟ್ಟಿ"),L("Save the confirmation","कन्फ़र्मेशन सेव करें","ದೃಢೀಕರಣ ಉಳಿಸಿ")]},
+   {t:"mcq", q:L("You forgot to re-register. What happens?","आप री-रजिस्ट्रेशन भूल गए। क्या होगा?","ನೀವು ಮರು-ನೋಂದಣಿ ಮರೆತಿರಿ. ಏನಾಗುತ್ತದೆ?"), o:[L("No new books and no exams for those courses","उन कोर्स की किताबें और परीक्षा नहीं","ಆ ಕೋರ್ಸ್‌ಗಳಿಗೆ ಪುಸ್ತಕ, ಪರೀಕ್ಷೆ ಇಲ್ಲ"),L("Degree comes faster","डिग्री जल्दी मिलेगी","ಪದವಿ ಬೇಗ ಸಿಗುತ್ತದೆ"),L("Nothing changes","कुछ नहीं बदलेगा","ಏನೂ ಬದಲಾಗುವುದಿಲ್ಲ")], a:0}
+  ]}
+ ]},
+{icon:"🛡️", color:"#475569", title:L("Help & safety","मदद और सुरक्षा","ಸಹಾಯ ಮತ್ತು ಸುರಕ್ಷತೆ"), sub:L("Avoid fraud, get help","धोखे से बचें, मदद पाएँ","ವಂಚನೆ ತಪ್ಪಿಸಿ, ಸಹಾಯ ಪಡೆಯಿರಿ"),
+ lessons:[
+ {icon:"🆘", title:L("Getting help","मदद कैसे लें","ಸಹಾಯ ಪಡೆಯುವುದು"),
+  learn:[
+   L("Problem? First contact your <b>Regional Centre</b>. Its email and phone are on <b>ignou.ac.in</b>.","समस्या? सबसे पहले अपने <b>क्षेत्रीय केंद्र</b> से संपर्क करें। ईमेल और फ़ोन <b>ignou.ac.in</b> पर हैं।","ಸಮಸ್ಯೆ? ಮೊದಲು ನಿಮ್ಮ <b>ಪ್ರಾದೇಶಿಕ ಕೇಂದ್ರ</b>ವನ್ನು ಸಂಪರ್ಕಿಸಿ. ಇಮೇಲ್, ಫೋನ್ <b>ignou.ac.in</b> ನಲ್ಲಿವೆ."),
+   L("Not solved? Make an online complaint on <b>iGRAM</b> (IGNOU grievance portal). Write your enrolment number.","हल नहीं हुआ? <b>iGRAM</b> (इग्नू शिकायत पोर्टल) पर ऑनलाइन शिकायत करें। एनरोलमेंट नंबर लिखें।","ಪರಿಹಾರವಾಗಿಲ್ಲವೇ? <b>iGRAM</b> (ಇಗ್ನೋ ದೂರು ಪೋರ್ಟಲ್)‌ನಲ್ಲಿ ಆನ್‌ಲೈನ್ ದೂರು ನೀಡಿ. ಎನ್‌ರೋಲ್‌ಮೆಂಟ್ ಸಂಖ್ಯೆ ಬರೆಯಿರಿ."),
+   L("Keep copies of everything: fee receipts, assignment receipts, emails.","हर चीज़ की कॉपी रखें: फीस रसीद, असाइनमेंट रसीद, ईमेल।","ಎಲ್ಲದರ ಪ್ರತಿ ಇಟ್ಟುಕೊಳ್ಳಿ: ಶುಲ್ಕ ರಸೀದಿ, ಅಸೈನ್‌ಮೆಂಟ್ ರಸೀದಿ, ಇಮೇಲ್.")],
+  q:[
+   {t:"mcq", q:L("Who should you contact first for a problem?","समस्या होने पर सबसे पहले किससे संपर्क करें?","ಸಮಸ್ಯೆಗೆ ಮೊದಲು ಯಾರನ್ನು ಸಂಪರ್ಕಿಸಬೇಕು?"), o:[L("Regional Centre","क्षेत्रीय केंद्र","ಪ್ರಾದೇಶಿಕ ಕೇಂದ್ರ"),L("A YouTube comment","यूट्यूब कमेंट","ಯೂಟ್ಯೂಬ್ ಕಾಮೆಂಟ್"),L("Nobody","कोई नहीं","ಯಾರೂ ಇಲ್ಲ")], a:0},
+   {t:"tf", q:L("iGRAM is IGNOU's online complaint portal.","iGRAM इग्नू का ऑनलाइन शिकायत पोर्टल है।","iGRAM ಇಗ್ನೋದ ಆನ್‌ಲೈನ್ ದೂರು ಪೋರ್ಟಲ್."), a:true},
+   {t:"tf", q:L("You should keep your fee and assignment receipts.","फीस और असाइनमेंट की रसीदें संभाल कर रखनी चाहिए।","ಶುಲ್ಕ ಮತ್ತು ಅಸೈನ್‌ಮೆಂಟ್ ರಸೀದಿ ಇಟ್ಟುಕೊಳ್ಳಬೇಕು."), a:true}
+  ]},
+ {icon:"🚫", title:L("Stay safe from fraud","धोखे से बचें","ವಂಚನೆಯಿಂದ ಸುರಕ್ಷಿತವಾಗಿರಿ"),
+  learn:[
+   L("Only trust <b>ignou.ac.in</b> and <b>ignou.samarth.edu.in</b>.","सिर्फ <b>ignou.ac.in</b> और <b>ignou.samarth.edu.in</b> पर भरोसा करें।","<b>ignou.ac.in</b> ಮತ್ತು <b>ignou.samarth.edu.in</b> ಅನ್ನು ಮಾತ್ರ ನಂಬಿ."),
+   L("Nobody can sell you pass marks or a degree. <b>“Pay and pass” = fraud.</b>","कोई भी पास अंक या डिग्री नहीं बेच सकता। <b>“पैसे दो, पास हो” = धोखा।</b>","ಯಾರೂ ಪಾಸ್ ಅಂಕ ಅಥವಾ ಪದವಿ ಮಾರಲು ಸಾಧ್ಯವಿಲ್ಲ. <b>“ಹಣ ಕೊಡಿ, ಪಾಸ್ ಆಗಿ” = ವಂಚನೆ.</b>"),
+   L("Never share your <b>password or OTP</b>. Pay fees <b>only on the official portal</b>.","अपना <b>पासवर्ड या OTP</b> कभी न दें। फीस <b>सिर्फ आधिकारिक पोर्टल</b> पर भरें।","ನಿಮ್ಮ <b>ಪಾಸ್‌ವರ್ಡ್ ಅಥವಾ OTP</b> ಎಂದಿಗೂ ಹಂಚಬೇಡಿ. ಶುಲ್ಕ <b>ಅಧಿಕೃತ ಪೋರ್ಟಲ್‌ನಲ್ಲಿ ಮಾತ್ರ</b> ಕಟ್ಟಿ.")],
+  q:[
+   {t:"mcq", q:L("A message says: “Pay ₹5,000, 100% pass guaranteed.” This is…","मैसेज: “₹5,000 दो, 100% पास गारंटी।” यह है…","ಸಂದೇಶ: “₹5,000 ಕೊಡಿ, 100% ಪಾಸ್ ಗ್ಯಾರಂಟಿ.” ಇದು…"), o:[L("Fraud","धोखा","ವಂಚನೆ"),L("Official IGNOU help","इग्नू की आधिकारिक मदद","ಇಗ್ನೋ ಅಧಿಕೃತ ಸಹಾಯ"),L("A good deal","अच्छा सौदा","ಒಳ್ಳೆಯ ವ್ಯವಹಾರ")], a:0},
+   {t:"tf", q:L("Someone calls and asks for your OTP to “fix your result”. You should give it.","कोई फ़ोन करके “रिज़ल्ट ठीक करने” के लिए OTP माँगे। आपको दे देना चाहिए।","ಯಾರೋ ಕರೆ ಮಾಡಿ “ಫಲಿತಾಂಶ ಸರಿ ಮಾಡಲು” OTP ಕೇಳುತ್ತಾರೆ. ಕೊಡಬೇಕು."), a:false, e:L("Never share OTP. Hang up and contact your RC.","OTP कभी न दें। फ़ोन काटें और RC से संपर्क करें।","OTP ಎಂದಿಗೂ ಕೊಡಬೇಡಿ. ಕರೆ ಕಡಿತಗೊಳಿಸಿ, RC ಸಂಪರ್ಕಿಸಿ.")},
+   {t:"mcq", q:L("Which website can you trust for IGNOU news?","इग्नू की खबर के लिए किस वेबसाइट पर भरोसा करें?","ಇಗ್ನೋ ಸುದ್ದಿಗೆ ಯಾವ ವೆಬ್‌ಸೈಟ್ ನಂಬಬಹುದು?"), o:[L("ignou.ac.in","ignou.ac.in","ignou.ac.in"),L("ignou-results-fast.xyz","ignou-results-fast.xyz","ignou-results-fast.xyz"),L("A random Instagram page","कोई भी इंस्टाग्राम पेज","ಯಾವುದೋ ಇನ್‌ಸ್ಟಾಗ್ರಾಂ ಪೇಜ್")], a:0}
+  ]}
+ ]}
+];
+
+const WORDS = [
+ ["IGNOU", L("Indira Gandhi National Open University – a government open university.","इंदिरा गांधी राष्ट्रीय मुक्त विश्वविद्यालय – एक सरकारी मुक्त विश्वविद्यालय।","ಇಂದಿರಾ ಗಾಂಧಿ ರಾಷ್ಟ್ರೀಯ ಮುಕ್ತ ವಿಶ್ವವಿದ್ಯಾಲಯ – ಸರ್ಕಾರಿ ಮುಕ್ತ ವಿಶ್ವವಿದ್ಯಾಲಯ.")],
+ ["Session", L("Your starting batch: January or July.","आपका शुरुआती बैच: जनवरी या जुलाई।","ನೀವು ಸೇರಿದ ಬ್ಯಾಚ್: ಜನವರಿ ಅಥವಾ ಜುಲೈ.")],
+ ["Samarth", L("IGNOU student portal – ignou.samarth.edu.in","इग्नू छात्र पोर्टल – ignou.samarth.edu.in","ಇಗ್ನೋ ವಿದ್ಯಾರ್ಥಿ ಪೋರ್ಟಲ್ – ignou.samarth.edu.in")],
+ ["Enrolment number", L("Your student number. Needed everywhere.","आपका छात्र नंबर। हर जगह चाहिए।","ನಿಮ್ಮ ವಿದ್ಯಾರ್ಥಿ ಸಂಖ್ಯೆ. ಎಲ್ಲೆಡೆ ಬೇಕು.")],
+ ["RC – Regional Centre", L("IGNOU office for your area. Go here for problems.","आपके इलाके का इग्नू ऑफिस। समस्या हो तो यहाँ जाएँ।","ನಿಮ್ಮ ಪ್ರದೇಶದ ಇಗ್ನೋ ಕಚೇರಿ. ಸಮಸ್ಯೆಗೆ ಇಲ್ಲಿಗೆ.")],
+ ["LSC / Study centre", L("College near you for classes, assignments and practicals.","क्लास, असाइनमेंट और प्रैक्टिकल के लिए पास का कॉलेज।","ತರಗತಿ, ಅಸೈನ್‌ಮೆಂಟ್, ಪ್ರಾಕ್ಟಿಕಲ್‌ಗೆ ಹತ್ತಿರದ ಕಾಲೇಜು.")],
+ ["Programme", L("Your full degree, e.g. BAG, BCOMG.","आपकी पूरी डिग्री, जैसे BAG, BCOMG।","ನಿಮ್ಮ ಸಂಪೂರ್ಣ ಪದವಿ, ಉದಾ BAG, BCOMG.")],
+ ["Course / Course code", L("One subject paper and its code, e.g. BEGC-131.","एक विषय का पेपर और उसका कोड, जैसे BEGC-131।","ಒಂದು ವಿಷಯದ ಪೇಪರ್ ಮತ್ತು ಅದರ ಕೋಡ್, ಉದಾ BEGC-131.")],
+ ["Credit", L("Size of a course. 1 credit ≈ 30 hours of study.","कोर्स का आकार। 1 क्रेडिट ≈ 30 घंटे पढ़ाई।","ಕೋರ್ಸ್ ಗಾತ್ರ. 1 ಕ್ರೆಡಿಟ್ ≈ 30 ಗಂಟೆ ಓದು.")],
+ ["SLM", L("Self Learning Material – your IGNOU study books.","सेल्फ लर्निंग मटीरियल – इग्नू की किताबें।","ಸೆಲ್ಫ್ ಲರ್ನಿಂಗ್ ಮೆಟೀರಿಯಲ್ – ಇಗ್ನೋ ಪುಸ್ತಕಗಳು.")],
+ ["Block / Unit", L("Parts of a book. A block has many units.","किताब के हिस्से। एक ब्लॉक में कई यूनिट।","ಪುಸ್ತಕದ ಭಾಗಗಳು. ಒಂದು ಬ್ಲಾಕ್‌ನಲ್ಲಿ ಹಲವು ಯೂನಿಟ್.")],
+ ["eGyanKosh", L("Website with free IGNOU PDF books.","मुफ्त इग्नू PDF किताबों की वेबसाइट।","ಉಚಿತ ಇಗ್ನೋ PDF ಪುಸ್ತಕಗಳ ವೆಬ್‌ಸೈಟ್.")],
+ ["Counselling session", L("A class at your study centre or online.","अध्ययन केंद्र पर या ऑनलाइन क्लास।","ಅಧ್ಯಯನ ಕೇಂದ್ರದಲ್ಲಿ ಅಥವಾ ಆನ್‌ಲೈನ್ ತರಗತಿ.")],
+ ["Gyan Darshan / Gyan Vani", L("IGNOU TV/YouTube and radio lectures.","इग्नू टीवी/यूट्यूब और रेडियो लेक्चर।","ಇಗ್ನೋ ಟಿವಿ/ಯೂಟ್ಯೂಬ್ ಮತ್ತು ರೇಡಿಯೋ ಪಾಠಗಳು.")],
+ ["TMA / Assignment", L("Tutor Marked Assignment – homework, 30% of marks.","ट्यूटर मार्क्ड असाइनमेंट – होमवर्क, 30% अंक।","ಟ್ಯೂಟರ್ ಮಾರ್ಕ್ಡ್ ಅಸೈನ್‌ಮೆಂಟ್ – ಮನೆಕೆಲಸ, 30% ಅಂಕ.")],
+ ["TEE", L("Term End Exam – June and December, 70% of marks.","टर्म एंड एग्ज़ाम – जून और दिसंबर, 70% अंक।","ಟರ್ಮ್ ಎಂಡ್ ಎಕ್ಸಾಮ್ – ಜೂನ್, ಡಿಸೆಂಬರ್, 70% ಅಂಕ.")],
+ ["Exam form", L("Online form to apply for TEE. No form = no exam.","TEE के लिए ऑनलाइन फ़ॉर्म। फ़ॉर्म नहीं = परीक्षा नहीं।","TEE ಗೆ ಆನ್‌ಲೈನ್ ಫಾರ್ಮ್. ಫಾರ್ಮ್ ಇಲ್ಲ = ಪರೀಕ್ಷೆ ಇಲ್ಲ.")],
+ ["Hall ticket / Admit card", L("Permission to enter the exam. Download from Samarth.","परीक्षा में प्रवेश की अनुमति। समर्थ से डाउनलोड करें।","ಪರೀಕ್ಷೆಗೆ ಪ್ರವೇಶ ಅನುಮತಿ. ಸಮರ್ಥ್‌ನಿಂದ ಡೌನ್‌ಲೋಡ್.")],
+ ["Date sheet", L("List of which exam is on which day.","किस दिन कौन-सी परीक्षा है, उसकी सूची।","ಯಾವ ದಿನ ಯಾವ ಪರೀಕ್ಷೆ ಎಂಬ ಪಟ್ಟಿ.")],
+ ["Grade card", L("Shows all your marks, course by course.","हर कोर्स के सारे अंक दिखाता है।","ಪ್ರತಿ ಕೋರ್ಸ್‌ನ ಎಲ್ಲಾ ಅಂಕ ತೋರಿಸುತ್ತದೆ.")],
+ ["Re-evaluation", L("Asking IGNOU to check your answer paper again (fee applies).","इग्नू से उत्तर पुस्तिका दोबारा जाँचने को कहना (फीस लगती है)।","ಉತ್ತರ ಪತ್ರಿಕೆ ಮತ್ತೆ ಪರಿಶೀಲಿಸಲು ಕೇಳುವುದು (ಶುಲ್ಕ ಇದೆ).")],
+ ["Re-registration", L("Registering for next year/semester on Samarth. Not automatic.","समर्थ पर अगले साल/सेमेस्टर के लिए रजिस्ट्रेशन। अपने आप नहीं होता।","ಸಮರ್ಥ್‌ನಲ್ಲಿ ಮುಂದಿನ ವರ್ಷ/ಸೆಮಿಸ್ಟರ್ ನೋಂದಣಿ. ತಾನಾಗಿ ಆಗುವುದಿಲ್ಲ.")],
+ ["iGRAM", L("IGNOU online complaint (grievance) portal.","इग्नू का ऑनलाइन शिकायत पोर्टल।","ಇಗ್ನೋ ಆನ್‌ಲೈನ್ ದೂರು ಪೋರ್ಟಲ್.")],
+ ["Programme guide", L("Book with the rules of your degree. Read it once fully.","आपकी डिग्री के नियमों वाली किताब। एक बार पूरी पढ़ें।","ನಿಮ್ಮ ಪದವಿಯ ನಿಯಮಗಳ ಪುಸ್ತಕ. ಒಮ್ಮೆ ಪೂರ್ತಿ ಓದಿ.")]
+];
+
+const LINKS = [
+ ["https://www.ignou.ac.in", L("Main IGNOU website – news, results, assignments","मुख्य इग्नू वेबसाइट – खबरें, रिज़ल्ट, असाइनमेंट","ಮುಖ್ಯ ಇಗ್ನೋ ವೆಬ್‌ಸೈಟ್ – ಸುದ್ದಿ, ಫಲಿತಾಂಶ, ಅಸೈನ್‌ಮೆಂಟ್")],
+ ["https://ignou.samarth.edu.in", L("Samarth – admission, re-registration, hall ticket","समर्थ – दाखिला, री-रजिस्ट्रेशन, हॉल टिकट","ಸಮರ್ಥ್ – ಪ್ರವೇಶ, ಮರು-ನೋಂದಣಿ, ಹಾಲ್ ಟಿಕೆಟ್")],
+ ["https://egyankosh.ac.in", L("eGyanKosh – free study books","eGyanKosh – मुफ्त किताबें","eGyanKosh – ಉಚಿತ ಪುಸ್ತಕಗಳು")],
+ ["https://igram.ignou.ac.in", L("iGRAM – complaints","iGRAM – शिकायत","iGRAM – ದೂರು")]
+];
+
+/* ============ State ============ */
+const KEY = 'ignouSaathi.v1';
+let S = {lang:null, xp:0, done:{}, streak:0, last:null, today:null, todayN:0};
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) S = Object.assign(S, s); } catch(e){}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+const dayStr = d => d.toISOString().slice(0,10);
+function touchStreak(){
+  const today = dayStr(new Date()), yest = dayStr(new Date(Date.now()-864e5));
+  if (S.last === today) {} else if (S.last === yest) S.streak++; else S.streak = 1;
+  S.last = today;
+  if (S.today !== today){ S.today = today; S.todayN = 0; }
+  S.todayN++;
+}
+function liveStreak(){ const t=dayStr(new Date()), y=dayStr(new Date(Date.now()-864e5)); return (S.last===t||S.last===y)?S.streak:0; }
+
+const allLessons = []; UNITS.forEach((u,ui)=>u.lessons.forEach((l,li)=>allLessons.push({u:ui,l:li,id:ui+'-'+li,les:l})));
+const isDone = id => !!S.done[id];
+const isOpen = idx => idx===0 || isDone(allLessons[idx-1].id);
+
+/* ============ Sound & speech ============ */
+let ac;
+function beep(ok){
+  try{ ac = ac || new (window.AudioContext||window.webkitAudioContext)();
+    const notes = ok ? [660,880] : [300,220];
+    notes.forEach((f,i)=>{ const o=ac.createOscillator(), g=ac.createGain(); o.frequency.value=f; o.type=ok?'sine':'square';
+      g.gain.setValueAtTime(.12, ac.currentTime+i*.12); g.gain.exponentialRampToValueAtTime(.001, ac.currentTime+i*.12+.18);
+      o.connect(g); g.connect(ac.destination); o.start(ac.currentTime+i*.12); o.stop(ac.currentTime+i*.12+.2); });
+  }catch(e){}
+}
+function speak(html){
+  try{ const u = new SpeechSynthesisUtterance(html.replace(/<[^>]+>/g,''));
+    u.lang = {en:'en-IN',hi:'hi-IN',kn:'kn-IN'}[lang]; u.rate=.9; speechSynthesis.cancel(); speechSynthesis.speak(u);}catch(e){}
+}
+const canSpeak = 'speechSynthesis' in window;
+
+/* ============ Rendering ============ */
+const $ = s => document.querySelector(s);
+const app = $('#app'), nav = $('#nav');
+const esc = s => String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+let tab = 'home';
+
+const MASCOT = `<svg width="62" height="70" viewBox="0 0 62 70" aria-hidden="true"><rect x="6" y="8" width="50" height="58" rx="8" fill="#2fa84f"/><rect x="10" y="12" width="42" height="50" rx="5" fill="#fff"/><rect x="6" y="8" width="8" height="58" rx="4" fill="#23873e"/><circle cx="25" cy="32" r="5" fill="#1d2330"/><circle cx="41" cy="32" r="5" fill="#1d2330"/><circle cx="26.5" cy="30.5" r="1.6" fill="#fff"/><circle cx="42.5" cy="30.5" r="1.6" fill="#fff"/><path d="M25 44 q8 8 16 0" stroke="#1d2330" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M20 4 l11 6 l11 -6 l-11 -4z" fill="#ffb020"/><rect x="29.5" y="6" width="3" height="7" fill="#ffb020"/></svg>`;
+
+function topBar(){
+  return `<div class="top"><div class="brand">${MASCOT.replace('width="62" height="70"','width="28" height="32"')} IGNOU Saathi</div>
+   <div class="chip" title="${esc(T(UI.streak))}">🔥 ${liveStreak()}</div><div class="chip" title="XP">⭐ ${S.xp}</div></div>`;
+}
+function setLabels(){ document.querySelectorAll('[data-k]').forEach(e=>e.textContent=T(UI[e.dataset.k])); document.documentElement.lang=lang; }
+
+function render(){
+  if(!S.lang){ return renderLang(true); }
+  lang = S.lang; setLabels(); nav.hidden=false;
+  nav.querySelectorAll('button').forEach(b=>b.classList.toggle('on', b.dataset.t===tab));
+  ({home:renderHome, practice:renderPractice, words:renderWords, me:renderMe})[tab]();
+  window.scrollTo(0,0);
+}
+
+function renderLang(first){
+  nav.hidden = true;
+  app.innerHTML = `<div class="main center"><div class="big pop">${MASCOT}</div>
+   <h1 style="margin:4px 0">IGNOU Saathi</h1>
+   <p style="color:var(--mut);margin:0">Choose your language · अपनी भाषा चुनें · ನಿಮ್ಮ ಭಾಷೆ ಆರಿಸಿ</p>
+   <div class="langs"><button data-l="en">English</button><button data-l="hi">हिंदी</button><button data-l="kn">ಕನ್ನಡ</button></div></div>`;
+  app.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{ S.lang=b.dataset.l; save(); tab= first?'home':tab; render(); });
+}
+
+function renderHome(){
+  const doneN = Object.keys(S.done).length;
+  let h = topBar()+`<div class="main"><div class="mascot">${MASCOT}<div class="bubble">${T(UI.hello)}</div></div>
+   <div class="card" style="display:flex;align-items:center;gap:10px;padding:12px 14px"><span style="font-size:26px">${S.today===dayStr(new Date())&&S.todayN?'✅':'🎯'}</span>
+   <b>${S.today===dayStr(new Date())&&S.todayN?T(UI.goalDone):T(UI.goal)}</b><span style="margin-left:auto;color:var(--mut);font-weight:700">${doneN}/${allLessons.length}</span></div>`;
+  let idx=0;
+  UNITS.forEach((u)=>{
+    h += `<div class="unit" style="background:${u.color}"><span class="ui">${u.icon}</span><div><h2>${T(u.title)}</h2><p>${T(u.sub)}</p></div></div><div class="path">`;
+    u.lessons.forEach((les,li)=>{
+      const a = allLessons[idx], open = isOpen(idx), done = isDone(a.id);
+      const off = [0,-60,0,60][li%4];
+      h += `<div style="transform:translateX(${off}px);display:flex;flex-direction:column;align-items:center;gap:10px">
+        <button class="node ${open?'':'lock'} ${done?'done':''}" style="background:${u.color}" data-i="${idx}" aria-label="${esc(T(les.title))}">${open?les.icon:'🔒'}</button>
+        <div class="nlabel">${T(les.title)}</div></div>`;
+      idx++;
+    });
+    h += `</div>`;
+  });
+  const all = doneN===allLessons.length;
+  h += `<div class="unit" style="background:#ffb020"><span class="ui">🏆</span><div><h2>${T(UI.finalT)}</h2><p>${T(UI.finalD)}</p></div></div>
+   <div class="path"><button class="node ${all?'':'lock'}" style="background:#ffb020" id="final">${all?'🏆':'🔒'}</button></div>
+   <p class="note center">${T(UI.disc)}</p></div>`;
+  app.innerHTML = h;
+  app.querySelectorAll('.node[data-i]').forEach(b=>b.onclick=()=>{ const i=+b.dataset.i; if(!isOpen(i)) return toast(T(UI.locked)); startLesson(allLessons[i]); });
+  $('#final').onclick=()=>{ if(!all) return toast(T(UI.locked)); startQuiz('final', pool(), 15, T(UI.finalT)); };
+}
+
+function pool(onlyDone){
+  const p=[]; allLessons.forEach(a=>{ if(!onlyDone||isDone(a.id)) a.les.q.forEach(q=>p.push(q)); }); return p;
+}
+function renderPractice(){
+  const n = Object.keys(S.done).length;
+  app.innerHTML = topBar()+`<div class="main"><div class="card center"><div class="big">🎯</div><h3>${T(UI.practiceT)}</h3><p>${T(UI.practiceD)}</p>
+   ${n? `<button class="btn" id="go">${T(UI.start)}</button>` : `<p style="color:var(--mut);font-weight:700">${T(UI.practiceNeed)}</p>`}</div></div>`;
+  if(n) $('#go').onclick=()=>startQuiz('practice', pool(true), 10, T(UI.practiceT));
+}
+function renderWords(){
+  app.innerHTML = topBar()+`<div class="main"><h2 style="margin:4px 0 8px">📖 ${T(UI.wordsT)}</h2>
+   <input class="search" id="q" placeholder="${esc(T(UI.searchP))}"><div id="wl"></div></div>`;
+  const draw = f => { $('#wl').innerHTML = WORDS.filter(w=>!f||(w[0]+' '+T(w[1])).toLowerCase().includes(f.toLowerCase()))
+     .map(w=>`<div class="gl"><b>${esc(w[0])}</b> ${canSpeak?`<button class="say" style="width:32px;height:32px;font-size:15px;vertical-align:middle;margin-left:6px" data-s="${esc(w[0]+'. '+T(w[1]))}">🔊</button>`:''}<div class="m">${T(w[1])}</div></div>`).join('');
+     $('#wl').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>speak(b.dataset.s)); };
+  draw(''); $('#q').oninput=e=>draw(e.target.value);
+}
+function renderMe(){
+  const n=Object.keys(S.done).length;
+  app.innerHTML = topBar()+`<div class="main"><h2 style="margin:4px 0 12px">👤 ${T(UI.meT)}</h2>
+   <div class="stat"><div>🔥 ${liveStreak()}<small>${T(UI.streak)}</small></div><div>⭐ ${S.xp}<small>${T(UI.xp)}</small></div><div>📘 ${n}/${allLessons.length}<small>${T(UI.lessons)}</small></div></div>
+   <div class="card"><h3>${T(UI.langT)}</h3><div class="langs" style="grid-template-columns:1fr 1fr 1fr;margin-top:8px">
+     <button data-l="en" style="font-size:16px;padding:12px">English</button><button data-l="hi" style="font-size:16px;padding:12px">हिंदी</button><button data-l="kn" style="font-size:16px;padding:12px">ಕನ್ನಡ</button></div></div>
+   <div class="card links"><h3>🔗 ${T(UI.linksT)}</h3>${LINKS.map(l=>`<a href="${l[0]}" target="_blank" rel="noopener">${l[0].replace('https://','')}<small>${T(l[1])}</small></a>`).join('')}</div>
+   <button class="btn ghost" id="share">📤 ${T(UI.share)}</button>
+   <p class="note">${T(UI.disc)}</p>
+   <button class="btn ghost" id="reset" style="margin-top:14px;color:var(--r)">${T(UI.reset)}</button></div>`;
+  app.querySelectorAll('[data-l]').forEach(b=>{ if(b.dataset.l===lang) b.style.borderColor='var(--g)'; b.onclick=()=>{S.lang=b.dataset.l; save(); render();}; });
+  let armed=false;
+  $('#reset').onclick=e=>{ if(!armed){ armed=true; e.currentTarget.textContent=T(UI.resetQ)+' ✔'; return; }
+    S={lang:S.lang,xp:0,done:{},streak:0,last:null,today:null,todayN:0}; save(); render(); };
+  $('#share').onclick=shareApp;
+}
+function shareApp(){
+  const url = location.href.split('#')[0], text = 'IGNOU Saathi – learn how IGNOU works (English / हिंदी / ಕನ್ನಡ): ';
+  const done=()=>toast('✅ Link copied');
+  try{
+    if(navigator.share && !/claude|claudeusercontent/.test(location.host)) navigator.share({title:'IGNOU Saathi', text, url}).catch(()=>{});
+    else navigator.clipboard.writeText(text+url).then(done, ()=>toast(url));
+  }catch(e){ toast(url); }
+}
+function toast(msg){
+  const d=document.createElement('div'); d.textContent=msg;
+  d.style.cssText='position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#1d2330;color:#fff;padding:10px 16px;border-radius:12px;font-weight:700;z-index:50;max-width:90%;text-align:center';
+  document.body.appendChild(d); setTimeout(()=>d.remove(),1800);
+}
+
+/* ============ Lesson engine ============ */
+let R; // run state
+function startLesson(a){ R = {kind:'lesson', a, steps:[{t:'learn', tips:a.les.learn, title:a.les.title}].concat(shuffle(a.les.q)), i:0, hearts:5, right:0, total:a.les.q.length}; openRun(); }
+function startQuiz(kind, qs, n, title){ const s = shuffle(qs).slice(0,n); R = {kind, steps:s, i:0, hearts:5, right:0, total:s.length, title}; openRun(); }
+
+function openRun(){
+  let el = $('#run'); if(el) el.remove();
+  el = document.createElement('div'); el.className='lesson'; el.id='run';
+  el.innerHTML = `<div class="lt"><button class="x" id="quit" aria-label="close">✕</button><div class="bar"><i id="prog"></i></div><div class="chip" style="color:var(--r);font-weight:800">❤️ <span id="hearts"></span></div></div>
+   <div class="lbody" id="lb"></div><div class="lfoot" id="lf"><div class="in" id="lfi"></div></div>`;
+  document.body.appendChild(el); document.body.style.overflow='hidden';
+  $('#quit').onclick=closeRun; step();
+}
+function closeRun(){ const el=$('#run'); if(el) el.remove(); document.body.style.overflow=''; try{speechSynthesis.cancel();}catch(e){} render(); }
+function prog(){ $('#prog').style.width = (100*R.i/R.steps.length)+'%'; $('#hearts').textContent = R.hearts; }
+
+function footer(btnText, enabled, onClick, cls, fbHtml){
+  const lf=$('#lf'); lf.className='lfoot '+(cls||'');
+  $('#lfi').innerHTML = (fbHtml||'') + `<button class="btn ${cls==='bad'?'red':''}" id="mainbtn" ${enabled?'':'disabled'}>${btnText}</button>`;
+  $('#mainbtn').onclick = onClick;
+}
+const sayBtn = txt => canSpeak ? `<button class="say" data-say="${esc(txt)}" aria-label="listen">🔊</button>` : '';
+function wireSay(){ document.querySelectorAll('#lb [data-say]').forEach(b=>b.onclick=()=>speak(b.dataset.say)); }
+
+function step(){
+  prog();
+  if (R.i >= R.steps.length) return finish();
+  const s = R.steps[R.i], lb = $('#lb');
+  if (s.t==='learn'){
+    lb.innerHTML = `<div class="qtype">📘 ${T(UI.learnNew)}</div><div class="qtext">${T(s.title)}</div>
+      <div class="mascot">${MASCOT}<div class="bubble">${T(UI.hello).split(/[.!।]/)[0]} 👋</div></div>
+      <div class="learn">${s.tips.map((t,i)=>`<div class="tip"><span class="num" style="margin-top:3px">${i+1}</span><div style="flex:1">${T(t)}</div>${sayBtn(T(t))}</div>`).join('')}</div>`;
+    wireSay();
+    return footer(T(UI.gotit), true, ()=>{R.i++; step();});
+  }
+  if (s.t==='mcq' || s.t==='tf'){
+    const opts = s.t==='tf' ? [{x:UI.tru,ok:s.a===true},{x:UI.fal,ok:s.a===false}] : shuffle(s.o.map((x,k)=>({x,ok:k===s.a})));
+    lb.innerHTML = `<div class="qtype">${T(s.t==='tf'?UI.qTf:UI.qMcq)}</div><div class="qtext"><span style="flex:1">${T(s.q)}</span>${sayBtn(T(s.q))}</div>
+      <div id="opts">${opts.map((o,k)=>`<button class="opt" data-k="${k}">${T(o.x)}</button>`).join('')}</div>`;
+    wireSay();
+    let sel=-1;
+    lb.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{ sel=+b.dataset.k; lb.querySelectorAll('.opt').forEach(x=>x.classList.toggle('sel',x===b)); footer(T(UI.check), true, check); });
+    footer(T(UI.check), false);
+    function check(){
+      const ok = opts[sel].ok, btns = lb.querySelectorAll('.opt');
+      btns.forEach((b,k)=>{ b.disabled=true; b.classList.remove('sel'); if(opts[k].ok) b.classList.add('right'); else if(k===sel) b.classList.add('wrong'); });
+      verdict(ok, T(opts.find(o=>o.ok).x), s.e);
+    }
+    return;
+  }
+  if (s.t==='match'){
+    const left = shuffle(s.p.map((p,k)=>({k,x:p[0]}))), right = shuffle(s.p.map((p,k)=>({k,x:p[1]})));
+    lb.innerHTML = `<div class="qtype">${T(UI.qMatch)}</div><div class="match">`+
+      left.map((l,r)=>`<button class="opt" data-side="L" data-k="${l.k}">${T(l.x)}</button><button class="opt" data-side="R" data-k="${right[r].k}">${T(right[r].x)}</button>`).join('')+`</div>`;
+    let pick=null, mistakes=0, matched=0;
+    footer(T(UI.check), false);
+    lb.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+      if(!pick || pick.dataset.side===b.dataset.side){ if(pick) pick.classList.remove('sel'); pick=b; b.classList.add('sel'); return; }
+      if(pick.dataset.k===b.dataset.k){ beep(true); [pick,b].forEach(x=>{x.classList.remove('sel');x.classList.add('right');x.disabled=true; setTimeout(()=>x.classList.add('gone'),350);}); matched++;
+        if(matched===s.p.length){ const ok = mistakes===0; verdict(ok, null, null, true, mistakes); } }
+      else { mistakes++; beep(false); const p=pick; [p,b].forEach(x=>{x.classList.add('wrong','shake'); setTimeout(()=>x.classList.remove('wrong','shake','sel'),450);}); }
+      pick=null;
+    });
+    return;
+  }
+  if (s.t==='order'){
+    const items = s.s.map((x,k)=>({k,x})); let bank = shuffle(items); while(s.s.length>1 && bank.every((b,i)=>b.k===i)) bank = shuffle(items);
+    const chosen=[];
+    lb.innerHTML = `<div class="qtype">${T(UI.qOrder)}</div><div class="qtext">${T(s.q)}</div><p style="color:var(--mut);margin-top:-8px">${T(UI.tapOrder)}</p><div class="slot" id="slot"></div><div class="bank" id="bank"></div>`;
+    const draw=()=>{
+      $('#slot').innerHTML = chosen.map((c,i)=>`<button class="opt" data-c="${i}"><span class="num">${i+1}</span>${T(c.x)}</button>`).join('');
+      $('#bank').innerHTML = bank.map((c,i)=>`<button class="opt" data-b="${i}">${T(c.x)}</button>`).join('');
+      $('#slot').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{ bank.push(chosen.splice(+b.dataset.c,1)[0]); draw(); });
+      $('#bank').querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{ chosen.push(bank.splice(+b.dataset.b,1)[0]); draw(); });
+      footer(T(UI.check), bank.length===0, check);
+    };
+    draw();
+    function check(){
+      const ok = chosen.every((c,i)=>c.k===i);
+      $('#slot').querySelectorAll('.opt').forEach((b,i)=>{ b.disabled=true; b.classList.add(chosen[i].k===i?'right':'wrong'); });
+      verdict(ok, s.s.map((x,i)=>(i+1)+'. '+T(x)).join('<br>'), null);
+    }
+  }
+}
+
+function verdict(ok, rightTxt, expl, isMatch, mistakes){
+  beep(ok);
+  if(ok) R.right++; else R.hearts = Math.max(0, R.hearts - (isMatch ? Math.min(mistakes,2) : 1));
+  prog();
+  let fb = `<div class="fb">${ok?'✅ '+T(UI.right):'❌ '+T(UI.wrong)}</div>`;
+  let x = '';
+  if(!ok && rightTxt) x += `<b>${T(UI.answer)}</b><br>${rightTxt}<br>`;
+  if(expl) x += T(expl);
+  if(ok && !expl) x = T(UI.cheer);
+  fb += x ? `<div class="fbx">${x}</div>` : '';
+  if(!ok) $('#lb').classList.add('shake'), setTimeout(()=>$('#lb')&&$('#lb').classList.remove('shake'),400);
+  footer(T(UI.cont), true, ()=>{ if(R.hearts<=0) return outOfHearts(); R.i++; step(); }, ok?'ok':'bad', fb);
+}
+
+function outOfHearts(){
+  $('#lb').innerHTML = `<div class="center"><div class="big">💔</div><h2>${T(UI.noHearts)}</h2><p>${T(UI.tryAgain)}</p></div>`;
+  $('#lf').className='lfoot';
+  $('#lfi').innerHTML = `<button class="btn" id="again">${T(UI.retry)}</button><div style="height:12px"></div><button class="btn ghost" id="gohome">${T(UI.home)}</button>`;
+  $('#again').onclick=()=>{ R.kind==='lesson' ? startLesson(R.a) : startQuiz(R.kind, R.kind==='final'?pool():pool(true), R.total, R.title); };
+  $('#gohome').onclick=closeRun;
+}
+
+function finish(){
+  const gained = R.right*10 + (R.hearts===5?10:0);
+  S.xp += gained; touchStreak();
+  if(R.kind==='lesson') S.done[R.a.id]=true;
+  save();
+  const pct = Math.round(100*R.right/R.total);
+  const all = Object.keys(S.done).length===allLessons.length;
+  $('#lb').innerHTML = `<div class="center"><div class="big pop">${R.kind==='final'?'🏆':'🎉'}</div><h2>${T(UI.done)}</h2>
+    <div class="stat" style="margin:18px 0"><div>⭐ ${gained}<small>${T(UI.xpGot)}</small></div><div>🎯 ${pct}%<small>${T(UI.acc)}</small></div><div>🔥 ${liveStreak()}<small>${T(UI.streak)}</small></div></div>
+    <div class="mascot" style="text-align:left">${MASCOT}<div class="bubble">${R.kind==='final'||(all&&R.kind==='lesson'&&R.a.id===allLessons[allLessons.length-1].id)?T(UI.allDone):T(UI.cheer)}</div></div></div>`;
+  $('#lf').className='lfoot';
+  $('#lfi').innerHTML = `<button class="btn" id="fin">${T(UI.cont)}</button>`;
+  $('#fin').onclick=closeRun;
+  $('#prog').style.width='100%';
+}
+
+nav.querySelectorAll('button').forEach(b=>b.onclick=()=>{ tab=b.dataset.t; render(); });
+render();
+</script>
+</body>
+</html>
