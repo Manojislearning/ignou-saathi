@@ -29,6 +29,9 @@ button{font:inherit;cursor:pointer}
 .unit h2{margin:0;font-size:19px}
 .unit p{margin:2px 0 0;font-size:14px;opacity:.95}
 .unit .ui{font-size:34px}
+.lvl{margin:30px 0 0;text-align:center;font-weight:800;font-size:20px;color:var(--ink)}
+.lvl span{display:inline-block;background:#1d2330;color:#fff;border-radius:999px;padding:6px 16px}
+.lvl small{display:block;font-size:14px;color:var(--mut);font-weight:700;margin-top:6px}
 .path{display:flex;flex-direction:column;align-items:center;gap:14px;padding:6px 0}
 .node{width:78px;height:72px;border-radius:50%;border:0;font-size:30px;color:#fff;position:relative;box-shadow:0 7px 0 rgba(0,0,0,.22);transition:transform .08s}
 .node:active{transform:translateY(5px);box-shadow:0 2px 0 rgba(0,0,0,.22)}
@@ -136,7 +139,9 @@ const UI = {
   goal:["Daily goal: 1 lesson","रोज़ का लक्ष्य: 1 पाठ","ದೈನಂದಿನ ಗುರಿ: 1 ಪಾಠ"], goalDone:["Today's goal done! 🎉","आज का लक्ष्य पूरा! 🎉","ಇಂದಿನ ಗುರಿ ಮುಗಿದಿದೆ! 🎉"],
   cheer:["Great job! Keep going 💪","बहुत बढ़िया! ऐसे ही चलते रहें 💪","ಅದ್ಭುತ! ಹೀಗೆ ಮುಂದುವರಿಸಿ 💪"],
   allDone:["You finished everything! You now know how IGNOU works. Share this game with your friends 🙏","आपने सब पूरा कर लिया! अब आप जानते हैं इग्नू कैसे काम करता है। यह गेम दोस्तों के साथ शेयर करें 🙏","ನೀವು ಎಲ್ಲವನ್ನೂ ಮುಗಿಸಿದಿರಿ! ಇಗ್ನೋ ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ ಎಂದು ಈಗ ನಿಮಗೆ ಗೊತ್ತು. ಈ ಆಟವನ್ನು ಸ್ನೇಹಿತರಿಗೆ ಹಂಚಿ 🙏"],
-  share:["Share with friends","दोस्तों से शेयर करें","ಸ್ನೇಹಿತರಿಗೆ ಹಂಚಿ"]
+  share:["Share with friends","दोस्तों से शेयर करें","ಸ್ನೇಹಿತರಿಗೆ ಹಂಚಿ"],
+  lvl1:["Level 1 · Basics","लेवल 1 · बुनियादी","ಹಂತ 1 · ಮೂಲಭೂತ"], lvl1d:["Start here if you are new","नए हैं तो यहाँ से शुरू करें","ಹೊಸಬರಾದರೆ ಇಲ್ಲಿಂದ ಶುರು ಮಾಡಿ"],
+  lvl2:["Level 2 · The tricky parts","लेवल 2 · कठिन बातें","ಹಂತ 2 · ಕಠಿಣ ವಿಷಯಗಳು"], lvl2d:["OAMS, front page, 3 centres, timeline, grievances – open any time","OAMS, फ्रंट पेज, 3 केंद्र, समय-रेखा, शिकायत – कभी भी खोलें","OAMS, ಮುಖಪುಟ, 3 ಕೇಂದ್ರ, ಕಾಲರೇಖೆ, ದೂರು – ಯಾವಾಗ ಬೇಕಾದರೂ ತೆರೆಯಿರಿ"]
 };
 
 /* ============ Course content ============ */
@@ -369,6 +374,133 @@ const UNITS = [
  ]}
 ];
 
+/* ============ LEVEL 2 – deeper topics (from RC Bangalore July 2026 guidelines + student-group notes) ============ */
+const LEVEL2 = [
+{lvl:2, icon:"🗺️", color:"#0b7285", title:L("The 3 centres","3 तरह के केंद्र","3 ಕೇಂದ್ರಗಳು"), sub:L("RC vs Study Centre vs Exam Centre","RC बनाम अध्ययन केंद्र बनाम परीक्षा केंद्र","RC vs ಅಧ್ಯಯನ ಕೇಂದ್ರ vs ಪರೀಕ್ಷಾ ಕೇಂದ್ರ"),
+ lessons:[
+ {icon:"🗺️", title:L("Who does what?","कौन क्या करता है?","ಯಾರು ಏನು ಮಾಡುತ್ತಾರೆ?"),
+  learn:[
+   L("<b>Regional Centre (RC)</b>: admission and office problems. It supervises the study centres.","<b>क्षेत्रीय केंद्र (RC)</b>: दाखिला और ऑफिस की समस्याएँ। यह अध्ययन केंद्रों की निगरानी करता है।","<b>ಪ್ರಾದೇಶಿಕ ಕೇಂದ್ರ (RC)</b>: ಪ್ರವೇಶ ಮತ್ತು ಕಚೇರಿ ಸಮಸ್ಯೆಗಳು. ಇದು ಅಧ್ಯಯನ ಕೇಂದ್ರಗಳನ್ನು ನೋಡಿಕೊಳ್ಳುತ್ತದೆ."),
+   L("<b>Study Centre (SC / LSC)</b>: classes, practicals, <b>takes offline assignments</b>, checks them and gives marks.","<b>अध्ययन केंद्र (SC / LSC)</b>: क्लास, प्रैक्टिकल, <b>ऑफलाइन असाइनमेंट लेता है</b>, जाँचता है और अंक देता है।","<b>ಅಧ್ಯಯನ ಕೇಂದ್ರ (SC / LSC)</b>: ತರಗತಿ, ಪ್ರಾಕ್ಟಿಕಲ್, <b>ಆಫ್‌ಲೈನ್ ಅಸೈನ್‌ಮೆಂಟ್ ಸ್ವೀಕರಿಸುತ್ತದೆ</b>, ಪರಿಶೀಲಿಸಿ ಅಂಕ ಕೊಡುತ್ತದೆ."),
+   L("<b>Exam Centre</b>: where you write the June / December TEE. <b>You choose it</b> in the exam form.","<b>परीक्षा केंद्र</b>: जहाँ आप जून / दिसंबर TEE देते हैं। इसे <b>आप खुद चुनते हैं</b>, परीक्षा फ़ॉर्म में।","<b>ಪರೀಕ್ಷಾ ಕೇಂದ್ರ</b>: ಜೂನ್ / ಡಿಸೆಂಬರ್ TEE ಬರೆಯುವ ಸ್ಥಳ. ಪರೀಕ್ಷಾ ಫಾರ್ಮ್‌ನಲ್ಲಿ <b>ನೀವೇ ಆರಿಸುತ್ತೀರಿ</b>."),
+   L("These 3 can be in <b>the same place or different places</b>. They don't have to be the same.","ये 3 <b>एक ही जगह या अलग-अलग जगह</b> हो सकते हैं। एक होना ज़रूरी नहीं।","ಈ 3 <b>ಒಂದೇ ಸ್ಥಳದಲ್ಲಿ ಅಥವಾ ಬೇರೆ ಬೇರೆ ಕಡೆ</b> ಇರಬಹುದು. ಒಂದೇ ಆಗಿರಬೇಕಿಲ್ಲ.")],
+  q:[
+   {t:"match", p:[[L("Regional Centre","क्षेत्रीय केंद्र","ಪ್ರಾದೇಶಿಕ ಕೇಂದ್ರ"),L("Admission & office issues","दाखिला और ऑफिस मामले","ಪ್ರವೇಶ ಮತ್ತು ಕಚೇರಿ ವಿಷಯ")],[L("Study Centre","अध्ययन केंद्र","ಅಧ್ಯಯನ ಕೇಂದ್ರ"),L("Classes & assignment marks","क्लास और असाइनमेंट अंक","ತರಗತಿ ಮತ್ತು ಅಸೈನ್‌ಮೆಂಟ್ ಅಂಕ")],[L("Exam Centre","परीक्षा केंद्र","ಪರೀಕ್ಷಾ ಕೇಂದ್ರ"),L("Where you write the TEE","जहाँ TEE देते हैं","TEE ಬರೆಯುವ ಸ್ಥಳ")]]},
+   {t:"mcq", q:L("Who checks your assignments and gives marks?","असाइनमेंट कौन जाँचता है और अंक देता है?","ಅಸೈನ್‌ಮೆಂಟ್ ಪರಿಶೀಲಿಸಿ ಅಂಕ ಕೊಡುವವರು ಯಾರು?"), o:[L("Study Centre","अध्ययन केंद्र","ಅಧ್ಯಯನ ಕೇಂದ್ರ"),L("Exam Centre","परीक्षा केंद्र","ಪರೀಕ್ಷಾ ಕೇಂದ್ರ"),L("Bank","बैंक","ಬ್ಯಾಂಕ್")], a:0},
+   {t:"mcq", q:L("How do you get your exam centre?","परीक्षा केंद्र कैसे तय होता है?","ಪರೀಕ್ಷಾ ಕೇಂದ್ರ ಹೇಗೆ ಸಿಗುತ್ತದೆ?"), o:[L("You choose it in the exam form","परीक्षा फ़ॉर्म में आप चुनते हैं","ಪರೀಕ್ಷಾ ಫಾರ್ಮ್‌ನಲ್ಲಿ ನೀವೇ ಆರಿಸುತ್ತೀರಿ"),L("It is always your study centre","हमेशा आपका अध्ययन केंद्र","ಯಾವಾಗಲೂ ನಿಮ್ಮ ಅಧ್ಯಯನ ಕೇಂದ್ರ"),L("An agent decides","एजेंट तय करता है","ಏಜೆಂಟ್ ತೀರ್ಮಾನಿಸುತ್ತಾನೆ")], a:0},
+   {t:"tf", q:L("Your RC, study centre and exam centre must always be the same building.","RC, अध्ययन केंद्र और परीक्षा केंद्र हमेशा एक ही इमारत में होने चाहिए।","RC, ಅಧ್ಯಯನ ಕೇಂದ್ರ, ಪರೀಕ್ಷಾ ಕೇಂದ್ರ ಯಾವಾಗಲೂ ಒಂದೇ ಕಟ್ಟಡ."), a:false, e:L("They can be in different places.","ये अलग-अलग जगह हो सकते हैं।","ಇವು ಬೇರೆ ಬೇರೆ ಕಡೆ ಇರಬಹುದು.")},
+   {t:"tf", q:L("If your RC and study centre are different, the RC will surely accept your handwritten assignment.","RC और अध्ययन केंद्र अलग हैं, तो RC आपका हाथ से लिखा असाइनमेंट ज़रूर ले लेगा।","RC ಮತ್ತು ಅಧ್ಯಯನ ಕೇಂದ್ರ ಬೇರೆ ಇದ್ದರೆ, RC ಖಂಡಿತ ನಿಮ್ಮ ಕೈಬರಹ ಅಸೈನ್‌ಮೆಂಟ್ ಸ್ವೀಕರಿಸುತ್ತದೆ."), a:false, e:L("Don't assume. Submit at your allotted study centre.","ऐसा मानकर न चलें। अपने आवंटित अध्ययन केंद्र पर जमा करें।","ಹಾಗೆ ಊಹಿಸಬೇಡಿ. ನಿಮಗೆ ನಿಗದಿಯಾದ ಅಧ್ಯಯನ ಕೇಂದ್ರದಲ್ಲಿ ಸಲ್ಲಿಸಿ.")}
+  ]}
+ ]},
+{lvl:2, icon:"🔀", color:"#5f3dc4", title:L("Online or offline?","ऑनलाइन या ऑफलाइन?","ಆನ್‌ಲೈನ್ ಅಥವಾ ಆಫ್‌ಲೈನ್?"), sub:L("OAMS, OPMS and handwritten","OAMS, OPMS और हस्तलिखित","OAMS, OPMS ಮತ್ತು ಕೈಬರಹ"),
+ lessons:[
+ {icon:"🔍", title:L("Find your submission mode","जमा करने का तरीका जानें","ಸಲ್ಲಿಕೆಯ ವಿಧಾನ ಕಂಡುಕೊಳ್ಳಿ"),
+  learn:[
+   L("Don't know your enrolment number? It is in your <b>admission application</b> on the Samarth admission site (ignouadmission.samarth.edu.in → My applications).","एनरोलमेंट नंबर नहीं पता? यह समर्थ दाखिला साइट पर आपके <b>दाखिला आवेदन</b> में है (ignouadmission.samarth.edu.in → My applications)।","ಎನ್‌ರೋಲ್‌ಮೆಂಟ್ ಸಂಖ್ಯೆ ಗೊತ್ತಿಲ್ಲವೇ? ಸಮರ್ಥ್ ಪ್ರವೇಶ ಸೈಟ್‌ನ ನಿಮ್ಮ <b>ಪ್ರವೇಶ ಅರ್ಜಿ</b>ಯಲ್ಲಿದೆ (ignouadmission.samarth.edu.in → My applications)."),
+   L("Log in to <b>ignou.samarth.edu.in</b> → open <b>Services</b>.","<b>ignou.samarth.edu.in</b> पर लॉग इन करें → <b>Services</b> खोलें।","<b>ignou.samarth.edu.in</b> ಗೆ ಲಾಗಿನ್ ಆಗಿ → <b>Services</b> ತೆರೆಯಿರಿ."),
+   L("<b>OAMS</b> = Online Assignment submission. Only courses allowed online appear there. <b>OPMS</b> = Online Project submission.","<b>OAMS</b> = ऑनलाइन असाइनमेंट जमा। सिर्फ ऑनलाइन वाले कोर्स वहाँ दिखते हैं। <b>OPMS</b> = ऑनलाइन प्रोजेक्ट जमा।","<b>OAMS</b> = ಆನ್‌ಲೈನ್ ಅಸೈನ್‌ಮೆಂಟ್ ಸಲ್ಲಿಕೆ. ಆನ್‌ಲೈನ್‌ಗೆ ಅನುಮತಿ ಇರುವ ಕೋರ್ಸ್‌ಗಳು ಮಾತ್ರ ಅಲ್ಲಿ ಕಾಣುತ್ತವೆ. <b>OPMS</b> = ಆನ್‌ಲೈನ್ ಪ್ರಾಜೆಕ್ಟ್ ಸಲ್ಲಿಕೆ."),
+   L("Course <b>not shown in OAMS</b>? <b>Don't assume</b> it is offline. Ask your <b>Regional Centre</b> to confirm.","कोर्स <b>OAMS में नहीं दिख रहा</b>? यह <b>मत मानिए</b> कि ऑफलाइन है। अपने <b>क्षेत्रीय केंद्र</b> से पक्का करें।","ಕೋರ್ಸ್ <b>OAMS ನಲ್ಲಿ ಕಾಣುತ್ತಿಲ್ಲವೇ</b>? ಆಫ್‌ಲೈನ್ ಎಂದು <b>ಊಹಿಸಬೇಡಿ</b>. ನಿಮ್ಮ <b>ಪ್ರಾದೇಶಿಕ ಕೇಂದ್ರ</b>ದಿಂದ ಖಚಿತಪಡಿಸಿ.")],
+  q:[
+   {t:"match", p:[[L("OAMS","OAMS","OAMS"),L("Upload assignments online","असाइनमेंट ऑनलाइन अपलोड","ಅಸೈನ್‌ಮೆಂಟ್ ಆನ್‌ಲೈನ್ ಅಪ್‌ಲೋಡ್")],[L("OPMS","OPMS","OPMS"),L("Upload project online","प्रोजेक्ट ऑनलाइन अपलोड","ಪ್ರಾಜೆಕ್ಟ್ ಆನ್‌ಲೈನ್ ಅಪ್‌ಲೋಡ್")],[L("Offline","ऑफलाइन","ಆಫ್‌ಲೈನ್"),L("Handwritten file at study centre","अध्ययन केंद्र पर हस्तलिखित फ़ाइल","ಅಧ್ಯಯನ ಕೇಂದ್ರದಲ್ಲಿ ಕೈಬರಹ ಫೈಲ್")]]},
+   {t:"order", q:L("How to check your submission mode","जमा करने का तरीका कैसे देखें","ಸಲ್ಲಿಕೆ ವಿಧಾನ ಹೇಗೆ ನೋಡುವುದು"), s:[L("Find your enrolment number","एनरोलमेंट नंबर पता करें","ಎನ್‌ರೋಲ್‌ಮೆಂಟ್ ಸಂಖ್ಯೆ ಕಂಡುಕೊಳ್ಳಿ"),L("Log in to Samarth","समर्थ पर लॉग इन करें","ಸಮರ್ಥ್‌ಗೆ ಲಾಗಿನ್ ಆಗಿ"),L("Open Services","Services खोलें","Services ತೆರೆಯಿರಿ"),L("Check OAMS / OPMS for your courses","अपने कोर्स के लिए OAMS / OPMS देखें","ನಿಮ್ಮ ಕೋರ್ಸ್‌ಗೆ OAMS / OPMS ನೋಡಿ"),L("Not listed? Confirm with your RC","नहीं दिखा? RC से पक्का करें","ಇಲ್ಲವೇ? RC ಯಿಂದ ಖಚಿತಪಡಿಸಿ")]},
+   {t:"tf", q:L("Your course is missing in OAMS. That surely means you must submit offline.","कोर्स OAMS में नहीं है। इसका मतलब पक्का ऑफलाइन जमा करना है।","ಕೋರ್ಸ್ OAMS ನಲ್ಲಿ ಇಲ್ಲ. ಅಂದರೆ ಖಂಡಿತ ಆಫ್‌ಲೈನ್ ಸಲ್ಲಿಸಬೇಕು."), a:false, e:L("Not always. Ask your Regional Centre to confirm.","हमेशा नहीं। क्षेत्रीय केंद्र से पक्का करें।","ಯಾವಾಗಲೂ ಅಲ್ಲ. ಪ್ರಾದೇಶಿಕ ಕೇಂದ್ರದಿಂದ ಖಚಿತಪಡಿಸಿ.")},
+   {t:"mcq", q:L("Where are OAMS and OPMS?","OAMS और OPMS कहाँ मिलते हैं?","OAMS ಮತ್ತು OPMS ಎಲ್ಲಿವೆ?"), o:[L("Samarth portal → Services","समर्थ पोर्टल → Services","ಸಮರ್ಥ್ ಪೋರ್ಟಲ್ → Services"),L("WhatsApp group","व्हाट्सऐप ग्रुप","ವಾಟ್ಸ್‌ಆ್ಯಪ್ ಗುಂಪು"),L("Exam hall ticket","हॉल टिकट","ಹಾಲ್ ಟಿಕೆಟ್")], a:0}
+  ]},
+ {icon:"☁️", title:L("OAMS upload rules","OAMS अपलोड के नियम","OAMS ಅಪ್‌ಲೋಡ್ ನಿಯಮಗಳು"),
+  learn:[
+   L("Answers are still <b>handwritten</b>. Scan every page clearly and <b>sign every page</b>.","उत्तर फिर भी <b>हाथ से लिखे</b> जाते हैं। हर पेज साफ़ स्कैन करें और <b>हर पेज पर साइन</b> करें।","ಉತ್ತರಗಳು ಆಗಲೂ <b>ಕೈಬರಹ</b>ದಲ್ಲೇ. ಪ್ರತಿ ಪುಟ ಸ್ಪಷ್ಟವಾಗಿ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ, <b>ಪ್ರತಿ ಪುಟಕ್ಕೆ ಸಹಿ</b> ಮಾಡಿ."),
+   L("<b>One PDF per course</b>, all answers inside, <b>max 20 MB</b>.","<b>हर कोर्स की एक PDF</b>, सारे उत्तर उसी में, <b>अधिकतम 20 MB</b>।","<b>ಪ್ರತಿ ಕೋರ್ಸ್‌ಗೆ ಒಂದು PDF</b>, ಎಲ್ಲ ಉತ್ತರ ಅದರಲ್ಲೇ, <b>ಗರಿಷ್ಠ 20 MB</b>."),
+   L("File name = <b>enrolment number _ course code</b>. Example: <b>1234567890_MEG01.pdf</b>","फ़ाइल का नाम = <b>एनरोलमेंट नंबर _ कोर्स कोड</b>। उदाहरण: <b>1234567890_MEG01.pdf</b>","ಫೈಲ್ ಹೆಸರು = <b>ಎನ್‌ರೋಲ್‌ಮೆಂಟ್ ಸಂಖ್ಯೆ _ ಕೋರ್ಸ್ ಕೋಡ್</b>. ಉದಾ: <b>1234567890_MEG01.pdf</b>"),
+   L("<b>Never email</b> assignments – emailed ones are not counted. After upload you get an <b>acknowledgement</b> in OAMS and by email.","असाइनमेंट <b>कभी ईमेल न करें</b> – ईमेल वाले नहीं गिने जाते। अपलोड के बाद OAMS और ईमेल में <b>पावती</b> मिलती है।","ಅಸೈನ್‌ಮೆಂಟ್ <b>ಇಮೇಲ್ ಮಾಡಬೇಡಿ</b> – ಇಮೇಲ್ ಮಾಡಿದ್ದು ಲೆಕ್ಕಕ್ಕೆ ಬರುವುದಿಲ್ಲ. ಅಪ್‌ಲೋಡ್ ನಂತರ OAMS ಮತ್ತು ಇಮೇಲ್‌ನಲ್ಲಿ <b>ಸ್ವೀಕೃತಿ</b> ಬರುತ್ತದೆ."),
+   L("Already submitted offline, or already <b>passed</b> that assignment? <b>Don't upload again.</b> Check the question paper is for <b>your session</b>.","पहले ही ऑफलाइन जमा किया, या असाइनमेंट में <b>पास</b> हो चुके? <b>दोबारा अपलोड न करें।</b> देखें कि प्रश्नपत्र <b>आपके सत्र</b> का है।","ಈಗಾಗಲೇ ಆಫ್‌ಲೈನ್ ಸಲ್ಲಿಸಿದ್ದೀರಾ, ಅಥವಾ ಆ ಅಸೈನ್‌ಮೆಂಟ್‌ನಲ್ಲಿ <b>ಪಾಸ್</b> ಆಗಿದ್ದೀರಾ? <b>ಮತ್ತೆ ಅಪ್‌ಲೋಡ್ ಬೇಡ.</b> ಪ್ರಶ್ನೆಪತ್ರಿಕೆ <b>ನಿಮ್ಮ ಸೆಷನ್</b>‌ದ್ದೇ ಎಂದು ನೋಡಿ.")],
+  q:[
+   {t:"mcq", q:L("Enrolment 2301234567, course BEGC-131. Correct file name?","एनरोलमेंट 2301234567, कोर्स BEGC-131। सही फ़ाइल नाम?","ಎನ್‌ರೋಲ್‌ಮೆಂಟ್ 2301234567, ಕೋರ್ಸ್ BEGC-131. ಸರಿಯಾದ ಫೈಲ್ ಹೆಸರು?"), o:[L("2301234567_BEGC131.pdf","2301234567_BEGC131.pdf","2301234567_BEGC131.pdf"),L("my assignment final.pdf","my assignment final.pdf","my assignment final.pdf"),L("BEGC131.jpg","BEGC131.jpg","BEGC131.jpg")], a:0},
+   {t:"mcq", q:L("Maximum PDF size per course?","हर कोर्स की PDF अधिकतम कितनी बड़ी?","ಪ್ರತಿ ಕೋರ್ಸ್ PDF ಗರಿಷ್ಠ ಗಾತ್ರ?"), o:[L("20 MB","20 MB","20 MB"),L("2 GB","2 GB","2 GB"),L("No limit","कोई सीमा नहीं","ಮಿತಿ ಇಲ್ಲ")], a:0},
+   {t:"tf", q:L("You can email your assignment to the Regional Centre instead of OAMS.","OAMS की जगह असाइनमेंट क्षेत्रीय केंद्र को ईमेल कर सकते हैं।","OAMS ಬದಲು ಅಸೈನ್‌ಮೆಂಟ್ ಅನ್ನು ಪ್ರಾದೇಶಿಕ ಕೇಂದ್ರಕ್ಕೆ ಇಮೇಲ್ ಮಾಡಬಹುದು."), a:false, e:L("Emailed assignments are not considered.","ईमेल किए असाइनमेंट नहीं माने जाते।","ಇಮೇಲ್ ಮಾಡಿದ ಅಸೈನ್‌ಮೆಂಟ್ ಪರಿಗಣಿಸುವುದಿಲ್ಲ.")},
+   {t:"tf", q:L("In OAMS you must sign every page of the scanned assignment.","OAMS में स्कैन किए असाइनमेंट के हर पेज पर साइन ज़रूरी है।","OAMS ನಲ್ಲಿ ಸ್ಕ್ಯಾನ್ ಮಾಡಿದ ಅಸೈನ್‌ಮೆಂಟ್‌ನ ಪ್ರತಿ ಪುಟಕ್ಕೆ ಸಹಿ ಬೇಕು."), a:true},
+   {t:"mcq", q:L("You already submitted BEGC-131 at your study centre. Now OAMS shows it too. What do you do?","BEGC-131 अध्ययन केंद्र पर जमा कर चुके। अब OAMS में भी दिख रहा है। क्या करें?","BEGC-131 ಅಧ್ಯಯನ ಕೇಂದ್ರದಲ್ಲಿ ಸಲ್ಲಿಸಿದ್ದೀರಿ. ಈಗ OAMS ನಲ್ಲೂ ಕಾಣುತ್ತಿದೆ. ಏನು ಮಾಡುವಿರಿ?"), o:[L("Nothing – don't submit twice","कुछ नहीं – दो बार जमा न करें","ಏನೂ ಬೇಡ – ಎರಡು ಬಾರಿ ಸಲ್ಲಿಸಬೇಡಿ"),L("Upload it again to be safe","सुरक्षा के लिए फिर अपलोड करें","ಸುರಕ್ಷತೆಗೆ ಮತ್ತೆ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ"),L("Email it to RC","RC को ईमेल करें","RC ಗೆ ಇಮೇಲ್ ಮಾಡಿ")], a:0},
+   {t:"mcq", q:L("Your registered email is wrong, so no acknowledgement came. Who fixes it?","रजिस्टर्ड ईमेल गलत है, पावती नहीं आई। कौन ठीक करेगा?","ನೋಂದಾಯಿತ ಇಮೇಲ್ ತಪ್ಪಾಗಿದೆ, ಸ್ವೀಕೃತಿ ಬಂದಿಲ್ಲ. ಯಾರು ಸರಿಪಡಿಸುತ್ತಾರೆ?"), o:[L("Your Regional Centre","आपका क्षेत्रीय केंद्र","ನಿಮ್ಮ ಪ್ರಾದೇಶಿಕ ಕೇಂದ್ರ"),L("Your exam centre","आपका परीक्षा केंद्र","ನಿಮ್ಮ ಪರೀಕ್ಷಾ ಕೇಂದ್ರ"),L("Nobody","कोई नहीं","ಯಾರೂ ಇಲ್ಲ")], a:0, e:L("For technical upload problems: preexamcs@ignou.ac.in","अपलोड की तकनीकी समस्या के लिए: preexamcs@ignou.ac.in","ಅಪ್‌ಲೋಡ್ ತಾಂತ್ರಿಕ ಸಮಸ್ಯೆಗೆ: preexamcs@ignou.ac.in")}
+  ]}
+ ]},
+{lvl:2, icon:"🖊️", color:"#d9480f", title:L("Handwritten assignments","हस्तलिखित असाइनमेंट","ಕೈಬರಹ ಅಸೈನ್‌ಮೆಂಟ್"), sub:L("Offline submission, step by step","ऑफलाइन जमा, स्टेप-बाय-स्टेप","ಆಫ್‌ಲೈನ್ ಸಲ್ಲಿಕೆ, ಹಂತ ಹಂತವಾಗಿ"),
+ lessons:[
+ {icon:"📥", title:L("Download & write","डाउनलोड करें और लिखें","ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ, ಬರೆಯಿರಿ"),
+  learn:[
+   L("Download questions from the IGNOU assignment page. <b>Search by course code, one by one.</b>","इग्नू असाइनमेंट पेज से सवाल डाउनलोड करें। <b>कोर्स कोड से एक-एक करके खोजें।</b>","ಇಗ್ನೋ ಅಸೈನ್‌ಮೆಂಟ್ ಪುಟದಿಂದ ಪ್ರಶ್ನೆ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ. <b>ಕೋರ್ಸ್ ಕೋಡ್‌ನಿಂದ ಒಂದೊಂದಾಗಿ ಹುಡುಕಿ.</b>"),
+   L("Some PDFs come late. <b>Save the page</b> and check it again for new or updated files.","कुछ PDF देर से आती हैं। <b>पेज सेव करें</b> और नई फ़ाइलों के लिए बार-बार देखें।","ಕೆಲವು PDF ತಡವಾಗಿ ಬರುತ್ತವೆ. <b>ಪುಟ ಉಳಿಸಿ</b>, ಹೊಸ ಫೈಲ್‌ಗಳಿಗೆ ಮತ್ತೆ ನೋಡಿ."),
+   L("Write by hand on <b>A4 white or ruled paper</b>, using your study books. Read the instructions on the first page of the question paper.","<b>A4 सफ़ेद या लाइन वाले कागज़</b> पर, किताबों की मदद से, हाथ से लिखें। प्रश्नपत्र के पहले पेज के निर्देश पढ़ें।","<b>A4 ಬಿಳಿ ಅಥವಾ ಗೆರೆ ಕಾಗದ</b>ದಲ್ಲಿ ಪುಸ್ತಕ ನೋಡಿ ಕೈಯಲ್ಲಿ ಬರೆಯಿರಿ. ಪ್ರಶ್ನೆಪತ್ರಿಕೆಯ ಮೊದಲ ಪುಟದ ಸೂಚನೆ ಓದಿ."),
+   L("<b>Bind each course separately.</b> Attach a <b>copy of your IGNOU ID card</b>.","<b>हर कोर्स अलग से बाँधें।</b> <b>इग्नू ID कार्ड की कॉपी</b> लगाएँ।","<b>ಪ್ರತಿ ಕೋರ್ಸ್ ಬೇರೆಯಾಗಿ ಬೈಂಡ್ ಮಾಡಿ.</b> <b>ಇಗ್ನೋ ID ಕಾರ್ಡ್ ಪ್ರತಿ</b> ಲಗತ್ತಿಸಿ.")],
+  q:[
+   {t:"mcq", q:L("Some of your assignment PDFs are not on the website yet. What should you do?","कुछ असाइनमेंट PDF अभी वेबसाइट पर नहीं हैं। क्या करें?","ಕೆಲವು ಅಸೈನ್‌ಮೆಂಟ್ PDF ಇನ್ನೂ ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿ ಇಲ್ಲ. ಏನು ಮಾಡಬೇಕು?"), o:[L("Keep checking the page","पेज बार-बार देखते रहें","ಪುಟ ನೋಡುತ್ತಿರಿ"),L("Skip that course forever","वह कोर्स हमेशा के लिए छोड़ दें","ಆ ಕೋರ್ಸ್ ಶಾಶ್ವತವಾಗಿ ಬಿಡಿ"),L("Use an old year's questions","पुराने साल के सवाल ले लें","ಹಳೆಯ ವರ್ಷದ ಪ್ರಶ್ನೆ ಬಳಸಿ")], a:0},
+   {t:"mcq", q:L("Which paper is right for offline assignments?","ऑफलाइन असाइनमेंट के लिए कौन-सा कागज़ सही है?","ಆಫ್‌ಲೈನ್ ಅಸೈನ್‌ಮೆಂಟ್‌ಗೆ ಯಾವ ಕಾಗದ ಸರಿ?"), o:[L("A4 white or ruled","A4 सफ़ेद या लाइन वाला","A4 ಬಿಳಿ ಅಥವಾ ಗೆರೆ"),L("Newspaper","अख़बार","ಪತ್ರಿಕೆ"),L("Coloured chart paper","रंगीन चार्ट पेपर","ಬಣ್ಣದ ಚಾರ್ಟ್ ಪೇಪರ್")], a:0},
+   {t:"tf", q:L("Attach a copy of your IGNOU ID card with the assignment.","असाइनमेंट के साथ इग्नू ID कार्ड की कॉपी लगाएँ।","ಅಸೈನ್‌ಮೆಂಟ್ ಜೊತೆ ಇಗ್ನೋ ID ಕಾರ್ಡ್ ಪ್ರತಿ ಲಗತ್ತಿಸಿ."), a:true}
+  ]},
+ {icon:"📋", title:L("Front page in detail","फ्रंट पेज पूरा","ಮುಖಪುಟ ವಿವರವಾಗಿ"),
+  learn:[
+   L("Front page must have: <b>Name, Enrolment no., Programme, Course code, Study Centre code</b>.","फ्रंट पेज पर ज़रूरी: <b>नाम, एनरोलमेंट नं., प्रोग्राम, कोर्स कोड, अध्ययन केंद्र कोड</b>।","ಮುಖಪುಟದಲ್ಲಿ ಬೇಕು: <b>ಹೆಸರು, ಎನ್‌ರೋಲ್‌ಮೆಂಟ್ ಸಂ., ಪ್ರೋಗ್ರಾಂ, ಕೋರ್ಸ್ ಕೋಡ್, ಅಧ್ಯಯನ ಕೇಂದ್ರ ಕೋಡ್</b>."),
+   L("Also: <b>Regional Centre code & name, your email, exam session</b> (e.g. June 2027) and <b>your signature</b>.","साथ में: <b>क्षेत्रीय केंद्र कोड और नाम, आपका ईमेल, परीक्षा सत्र</b> (जैसे जून 2027) और <b>आपके हस्ताक्षर</b>।","ಜೊತೆಗೆ: <b>ಪ್ರಾದೇಶಿಕ ಕೇಂದ್ರ ಕೋಡ್ ಮತ್ತು ಹೆಸರು, ನಿಮ್ಮ ಇಮೇಲ್, ಪರೀಕ್ಷಾ ಸೆಷನ್</b> (ಉದಾ ಜೂನ್ 2027) ಮತ್ತು <b>ನಿಮ್ಮ ಸಹಿ</b>."),
+   L("Exam session = the <b>TEE you will write</b>, not your admission month.","परीक्षा सत्र = वह <b>TEE जो आप देंगे</b>, दाखिले का महीना नहीं।","ಪರೀಕ್ಷಾ ಸೆಷನ್ = ನೀವು <b>ಬರೆಯುವ TEE</b>, ಪ್ರವೇಶದ ತಿಂಗಳು ಅಲ್ಲ.")],
+  q:[
+   {t:"mcq", q:L("Which one is NOT on the front page?","फ्रंट पेज पर इनमें से क्या नहीं होता?","ಮುಖಪುಟದಲ್ಲಿ ಇವುಗಳಲ್ಲಿ ಯಾವುದು ಇರುವುದಿಲ್ಲ?"), o:[L("Your Aadhaar number","आपका आधार नंबर","ನಿಮ್ಮ ಆಧಾರ್ ಸಂಖ್ಯೆ"),L("Regional Centre code","क्षेत्रीय केंद्र कोड","ಪ್ರಾದೇಶಿಕ ಕೇಂದ್ರ ಕೋಡ್"),L("Your signature","आपके हस्ताक्षर","ನಿಮ್ಮ ಸಹಿ")], a:0},
+   {t:"mcq", q:L("Admitted July 2026, writing the June 2027 TEE. Exam session on the front page?","जुलाई 2026 में दाखिला, जून 2027 TEE देंगे। फ्रंट पेज पर परीक्षा सत्र?","ಜುಲೈ 2026 ಪ್ರವೇಶ, ಜೂನ್ 2027 TEE ಬರೆಯುತ್ತೀರಿ. ಮುಖಪುಟದಲ್ಲಿ ಪರೀಕ್ಷಾ ಸೆಷನ್?"), o:[L("June 2027","जून 2027","ಜೂನ್ 2027"),L("July 2026","जुलाई 2026","ಜುಲೈ 2026"),L("Leave it blank","खाली छोड़ दें","ಖಾಲಿ ಬಿಡಿ")], a:0},
+   {t:"match", p:[[L("Study Centre code","अध्ययन केंद्र कोड","ಅಧ್ಯಯನ ಕೇಂದ್ರ ಕೋಡ್"),L("Where your file goes","आपकी फ़ाइल कहाँ जाएगी","ನಿಮ್ಮ ಫೈಲ್ ಎಲ್ಲಿಗೆ")],[L("Course code","कोर्स कोड","ಕೋರ್ಸ್ ಕೋಡ್"),L("Which subject","कौन-सा विषय","ಯಾವ ವಿಷಯ")],[L("Exam session","परीक्षा सत्र","ಪರೀಕ್ಷಾ ಸೆಷನ್"),L("Which TEE you will write","कौन-सी TEE देंगे","ಯಾವ TEE ಬರೆಯುತ್ತೀರಿ")]]}
+  ]},
+ {icon:"🏫", title:L("Submitting smartly","समझदारी से जमा करें","ಜಾಣ್ಮೆಯಿಂದ ಸಲ್ಲಿಸಿ"),
+  learn:[
+   L("Submit at your <b>allotted study centre</b>. Check your <b>email</b> – IGNOU may tell you about a study centre change.","अपने <b>आवंटित अध्ययन केंद्र</b> पर जमा करें। अपना <b>ईमेल</b> देखें – इग्नू अध्ययन केंद्र बदलने की सूचना दे सकता है।","ನಿಮಗೆ <b>ನಿಗದಿಯಾದ ಅಧ್ಯಯನ ಕೇಂದ್ರ</b>ದಲ್ಲಿ ಸಲ್ಲಿಸಿ. ನಿಮ್ಮ <b>ಇಮೇಲ್</b> ನೋಡಿ – ಅಧ್ಯಯನ ಕೇಂದ್ರ ಬದಲಾವಣೆ ಬಗ್ಗೆ ಇಗ್ನೋ ತಿಳಿಸಬಹುದು."),
+   L("<b>Tip:</b> don't submit <b>too early</b>. Files kept for months in storage can get misplaced. Submit near the deadline or on announced dates.","<b>सलाह:</b> <b>बहुत जल्दी</b> जमा न करें। महीनों रखी फ़ाइलें खो सकती हैं। आखिरी तारीख के पास या बताई गई तारीखों पर जमा करें।","<b>ಸಲಹೆ:</b> <b>ತುಂಬಾ ಬೇಗ</b> ಸಲ್ಲಿಸಬೇಡಿ. ತಿಂಗಳುಗಟ್ಟಲೆ ಇಟ್ಟ ಫೈಲ್‌ಗಳು ಕಳೆದುಹೋಗಬಹುದು. ಕೊನೆಯ ದಿನಾಂಕದ ಹತ್ತಿರ ಅಥವಾ ಘೋಷಿತ ದಿನಗಳಲ್ಲಿ ಸಲ್ಲಿಸಿ."),
+   L("Keep a <b>photocopy</b> of every assignment and the <b>receipt</b> as proof.","हर असाइनमेंट की <b>फ़ोटोकॉपी</b> और <b>रसीद</b> सबूत के तौर पर रखें।","ಪ್ರತಿ ಅಸೈನ್‌ಮೆಂಟ್‌ನ <b>ಜೆರಾಕ್ಸ್</b> ಮತ್ತು <b>ರಸೀದಿ</b> ಸಾಕ್ಷಿಯಾಗಿ ಇಟ್ಟುಕೊಳ್ಳಿ."),
+   L("Assignment marks show on the <b>Admission Status</b> page (isms.ignou.ac.in) – usually by end of August for the June TEE. Not showing? Tell your study centre or RC.","असाइनमेंट अंक <b>Admission Status</b> पेज (isms.ignou.ac.in) पर दिखते हैं – जून TEE के लिए आमतौर पर अगस्त के अंत तक। नहीं दिखे? अध्ययन केंद्र या RC को बताएँ।","ಅಸೈನ್‌ಮೆಂಟ್ ಅಂಕ <b>Admission Status</b> ಪುಟ (isms.ignou.ac.in)ದಲ್ಲಿ ಕಾಣುತ್ತದೆ – ಜೂನ್ TEE ಗೆ ಸಾಮಾನ್ಯವಾಗಿ ಆಗಸ್ಟ್ ಕೊನೆಗೆ. ಕಾಣದಿದ್ದರೆ ಅಧ್ಯಯನ ಕೇಂದ್ರ ಅಥವಾ RC ಗೆ ತಿಳಿಸಿ.")],
+  q:[
+   {t:"tf", q:L("Submitting months before the deadline is always the safest.","आखिरी तारीख से महीनों पहले जमा करना हमेशा सबसे सुरक्षित है।","ಕೊನೆಯ ದಿನಾಂಕಕ್ಕಿಂತ ತಿಂಗಳು ಮೊದಲೇ ಸಲ್ಲಿಸುವುದು ಯಾವಾಗಲೂ ಸುರಕ್ಷಿತ."), a:false, e:L("Very early files can sit in storage and get misplaced.","बहुत जल्दी जमा फ़ाइलें पड़ी-पड़ी खो सकती हैं।","ತುಂಬಾ ಬೇಗ ಸಲ್ಲಿಸಿದ ಫೈಲ್ ಕಳೆದುಹೋಗಬಹುದು.")},
+   {t:"mcq", q:L("Where do you check if your assignment marks are updated?","असाइनमेंट अंक चढ़े या नहीं, कहाँ देखें?","ಅಸೈನ್‌ಮೆಂಟ್ ಅಂಕ ಅಪ್‌ಡೇಟ್ ಆಗಿದೆಯೇ ಎಲ್ಲಿ ನೋಡುವುದು?"), o:[L("Admission Status page (isms)","Admission Status पेज (isms)","Admission Status ಪುಟ (isms)"),L("Hall ticket","हॉल टिकट","ಹಾಲ್ ಟಿಕೆಟ್"),L("eGyanKosh","eGyanKosh","eGyanKosh")], a:0},
+   {t:"order", q:L("Offline assignment – full journey","ऑफलाइन असाइनमेंट – पूरी प्रक्रिया","ಆಫ್‌ಲೈನ್ ಅಸೈನ್‌ಮೆಂಟ್ – ಪೂರ್ಣ ಪ್ರಯಾಣ"), s:[L("Check mode in Samarth","समर्थ में तरीका देखें","ಸಮರ್ಥ್‌ನಲ್ಲಿ ವಿಧಾನ ನೋಡಿ"),L("Download questions by course code","कोर्स कोड से सवाल डाउनलोड करें","ಕೋರ್ಸ್ ಕೋಡ್‌ನಿಂದ ಪ್ರಶ್ನೆ ಡೌನ್‌ಲೋಡ್"),L("Write by hand, add front page","हाथ से लिखें, फ्रंट पेज लगाएँ","ಕೈಯಲ್ಲಿ ಬರೆಯಿರಿ, ಮುಖಪುಟ ಸೇರಿಸಿ"),L("Submit at study centre near deadline","आखिरी तारीख के पास अध्ययन केंद्र पर जमा करें","ಕೊನೆಯ ದಿನಾಂಕದ ಹತ್ತಿರ ಅಧ್ಯಯನ ಕೇಂದ್ರದಲ್ಲಿ ಸಲ್ಲಿಸಿ"),L("Keep copy + receipt, check status","कॉपी + रसीद रखें, स्टेटस देखें","ಪ್ರತಿ + ರಸೀದಿ ಇಡಿ, ಸ್ಥಿತಿ ನೋಡಿ")]},
+   {t:"tf", q:L("IGNOU may email you about a change of study centre, so check your email.","इग्नू अध्ययन केंद्र बदलने के बारे में ईमेल कर सकता है, इसलिए ईमेल देखें।","ಅಧ್ಯಯನ ಕೇಂದ್ರ ಬದಲಾವಣೆ ಬಗ್ಗೆ ಇಗ್ನೋ ಇಮೇಲ್ ಮಾಡಬಹುದು, ಇಮೇಲ್ ನೋಡಿ."), a:true}
+  ]}
+ ]},
+{lvl:2, icon:"🗓️", color:"#2b8a3e", title:L("Your first year","आपका पहला साल","ನಿಮ್ಮ ಮೊದಲ ವರ್ಷ"), sub:L("July session, yearly programme","जुलाई सत्र, वार्षिक प्रोग्राम","ಜುಲೈ ಸೆಷನ್, ವಾರ್ಷಿಕ ಪ್ರೋಗ್ರಾಂ"),
+ lessons:[
+ {icon:"🗓️", title:L("The year's timeline","साल की समय-रेखा","ವರ್ಷದ ಕಾಲರೇಖೆ"),
+  learn:[
+   L("Example: <b>July 2026</b> admission, yearly programme (like BAG, BCOMG). Dates are <b>tentative</b> – always confirm on ignou.ac.in.","उदाहरण: <b>जुलाई 2026</b> दाखिला, वार्षिक प्रोग्राम (जैसे BAG, BCOMG)। तारीखें <b>अनुमानित</b> हैं – हमेशा ignou.ac.in पर पक्का करें।","ಉದಾಹರಣೆ: <b>ಜುಲೈ 2026</b> ಪ್ರವೇಶ, ವಾರ್ಷಿಕ ಪ್ರೋಗ್ರಾಂ (BAG, BCOMG ಹಾಗೆ). ದಿನಾಂಕಗಳು <b>ಅಂದಾಜು</b> – ಯಾವಾಗಲೂ ignou.ac.in ನಲ್ಲಿ ಖಚಿತಪಡಿಸಿ."),
+   L("<b>March–April 2027</b>: submit assignments. <b>March 2027</b>: fill the exam form (exam.ignou.ac.in).","<b>मार्च–अप्रैल 2027</b>: असाइनमेंट जमा। <b>मार्च 2027</b>: परीक्षा फ़ॉर्म भरें (exam.ignou.ac.in)।","<b>ಮಾರ್ಚ್–ಏಪ್ರಿಲ್ 2027</b>: ಅಸೈನ್‌ಮೆಂಟ್ ಸಲ್ಲಿಕೆ. <b>ಮಾರ್ಚ್ 2027</b>: ಪರೀಕ್ಷಾ ಫಾರ್ಮ್ (exam.ignou.ac.in)."),
+   L("<b>From 1 June 2027</b>: TEE. <b>Aug/Sep 2027</b>: result. Not ready in June? You can write in <b>December 2027</b>.","<b>1 जून 2027 से</b>: TEE। <b>अगस्त/सितंबर 2027</b>: रिज़ल्ट। जून में तैयार नहीं? <b>दिसंबर 2027</b> में दे सकते हैं।","<b>1 ಜೂನ್ 2027 ರಿಂದ</b>: TEE. <b>ಆಗಸ್ಟ್/ಸೆಪ್ಟೆಂಬರ್ 2027</b>: ಫಲಿತಾಂಶ. ಜೂನ್‌ಗೆ ಸಿದ್ಧವಿಲ್ಲವೇ? <b>ಡಿಸೆಂಬರ್ 2027</b>ರಲ್ಲಿ ಬರೆಯಬಹುದು."),
+   L("Unhappy with marks? Apply for <b>re-evaluation online within 30 days</b> of the result.","अंकों से नाखुश? रिज़ल्ट के <b>30 दिन के अंदर ऑनलाइन पुनर्मूल्यांकन</b> के लिए आवेदन करें।","ಅಂಕ ತೃಪ್ತಿ ಇಲ್ಲವೇ? ಫಲಿತಾಂಶದ <b>30 ದಿನದೊಳಗೆ ಆನ್‌ಲೈನ್ ಮರುಮೌಲ್ಯಮಾಪನ</b>ಕ್ಕೆ ಅರ್ಜಿ ಹಾಕಿ.")],
+  q:[
+   {t:"order", q:L("Put the first year in order (July 2026 batch)","पहले साल को क्रम में लगाएँ (जुलाई 2026 बैच)","ಮೊದಲ ವರ್ಷವನ್ನು ಕ್ರಮದಲ್ಲಿ ಇಡಿ (ಜುಲೈ 2026 ಬ್ಯಾಚ್)"), s:[L("July 2026: admission","जुलाई 2026: दाखिला","ಜುಲೈ 2026: ಪ್ರವೇಶ"),L("March 2027: exam form + assignments","मार्च 2027: परीक्षा फ़ॉर्म + असाइनमेंट","ಮಾರ್ಚ್ 2027: ಪರೀಕ್ಷಾ ಫಾರ್ಮ್ + ಅಸೈನ್‌ಮೆಂಟ್"),L("June 2027: TEE","जून 2027: TEE","ಜೂನ್ 2027: TEE"),L("Aug/Sep 2027: result","अगस्त/सितंबर 2027: रिज़ल्ट","ಆಗ/ಸೆಪ್ 2027: ಫಲಿತಾಂಶ")]},
+   {t:"mcq", q:L("How long do you have to apply for re-evaluation?","पुनर्मूल्यांकन के लिए कितना समय मिलता है?","ಮರುಮೌಲ್ಯಮಾಪನಕ್ಕೆ ಎಷ್ಟು ಸಮಯ ಇದೆ?"), o:[L("30 days from the result","रिज़ल्ट से 30 दिन","ಫಲಿತಾಂಶದಿಂದ 30 ದಿನ"),L("1 year","1 साल","1 ವರ್ಷ"),L("Any time","कभी भी","ಯಾವಾಗ ಬೇಕಾದರೂ")], a:0},
+   {t:"tf", q:L("If you can't write the June 2027 exam, you lose the year completely.","जून 2027 परीक्षा न दे पाए तो पूरा साल बर्बाद।","ಜೂನ್ 2027 ಪರೀಕ್ಷೆ ಬರೆಯಲಾಗದಿದ್ದರೆ ವರ್ಷ ಪೂರ್ತಿ ವ್ಯರ್ಥ."), a:false, e:L("You can write it in December 2027.","आप दिसंबर 2027 में दे सकते हैं।","ಡಿಸೆಂಬರ್ 2027ರಲ್ಲಿ ಬರೆಯಬಹುದು.")},
+   {t:"mcq", q:L("Where do you fill the TEE exam form?","TEE परीक्षा फ़ॉर्म कहाँ भरें?","TEE ಪರೀಕ್ಷಾ ಫಾರ್ಮ್ ಎಲ್ಲಿ ತುಂಬುವುದು?"), o:[L("exam.ignou.ac.in","exam.ignou.ac.in","exam.ignou.ac.in"),L("egyankosh.ac.in","egyankosh.ac.in","egyankosh.ac.in"),L("At a photocopy shop","फ़ोटोकॉपी की दुकान पर","ಜೆರಾಕ್ಸ್ ಅಂಗಡಿಯಲ್ಲಿ")], a:0}
+  ]},
+ {icon:"📦", title:L("Books & online-mode students","किताबें और ऑनलाइन-मोड छात्र","ಪುಸ್ತಕ ಮತ್ತು ಆನ್‌ಲೈನ್-ಮೋಡ್ ವಿದ್ಯಾರ್ಥಿಗಳು"),
+  learn:[
+   L("Printed books come from IGNOU New Delhi. Late? Use the <b>soft copy on eGyanKosh</b>. Check dispatch on the <b>Material Status</b> page.","छपी किताबें इग्नू नई दिल्ली से आती हैं। देर हो? <b>eGyanKosh पर सॉफ्ट कॉपी</b> पढ़ें। <b>Material Status</b> पेज पर डिस्पैच देखें।","ಮುದ್ರಿತ ಪುಸ್ತಕ ಇಗ್ನೋ ನವದೆಹಲಿಯಿಂದ ಬರುತ್ತವೆ. ತಡವೇ? <b>eGyanKosh ನಲ್ಲಿ ಸಾಫ್ಟ್ ಕಾಪಿ</b> ಬಳಸಿ. <b>Material Status</b> ಪುಟದಲ್ಲಿ ರವಾನೆ ನೋಡಿ."),
+   L("Chose <b>soft copy with a fee discount</b>? Then you will <b>not get printed books</b>.","<b>फीस छूट के साथ सॉफ्ट कॉपी</b> चुनी? तो <b>छपी किताबें नहीं</b> मिलेंगी।","<b>ಶುಲ್ಕ ರಿಯಾಯಿತಿಯೊಂದಿಗೆ ಸಾಫ್ಟ್ ಕಾಪಿ</b> ಆರಿಸಿದ್ದೀರಾ? ಆಗ <b>ಮುದ್ರಿತ ಪುಸ್ತಕ ಸಿಗುವುದಿಲ್ಲ</b>."),
+   L("<b>Online-mode (OL) students</b> use the <b>LMS</b> (lms.ignouonline.ac.in): download assignments in <b>My Courses</b> and upload scans <b>subject-wise</b>.","<b>ऑनलाइन-मोड (OL) छात्र</b> <b>LMS</b> (lms.ignouonline.ac.in) इस्तेमाल करते हैं: <b>My Courses</b> में असाइनमेंट डाउनलोड करें और स्कैन <b>विषय-वार</b> अपलोड करें।","<b>ಆನ್‌ಲೈನ್-ಮೋಡ್ (OL) ವಿದ್ಯಾರ್ಥಿಗಳು</b> <b>LMS</b> (lms.ignouonline.ac.in) ಬಳಸುತ್ತಾರೆ: <b>My Courses</b>‌ನಲ್ಲಿ ಅಸೈನ್‌ಮೆಂಟ್ ಡೌನ್‌ಲೋಡ್, ಸ್ಕ್ಯಾನ್ <b>ವಿಷಯವಾರು</b> ಅಪ್‌ಲೋಡ್."),
+   L("No LMS login received? Email <b>coe@ignou.ac.in</b>.","LMS लॉगिन नहीं मिला? <b>coe@ignou.ac.in</b> पर ईमेल करें।","LMS ಲಾಗಿನ್ ಬಂದಿಲ್ಲವೇ? <b>coe@ignou.ac.in</b> ಗೆ ಇಮೇಲ್ ಮಾಡಿ.")],
+  q:[
+   {t:"tf", q:L("If you took the soft-copy fee discount, you will still get printed books.","सॉफ्ट कॉपी फीस छूट ली है, फिर भी छपी किताबें मिलेंगी।","ಸಾಫ್ಟ್ ಕಾಪಿ ರಿಯಾಯಿತಿ ಪಡೆದರೂ ಮುದ್ರಿತ ಪುಸ್ತಕ ಸಿಗುತ್ತವೆ."), a:false},
+   {t:"match", p:[[L("ODL student","ODL छात्र","ODL ವಿದ್ಯಾರ್ಥಿ"),L("Study centre / OAMS","अध्ययन केंद्र / OAMS","ಅಧ್ಯಯನ ಕೇಂದ್ರ / OAMS")],[L("Online (OL) student","ऑनलाइन (OL) छात्र","ಆನ್‌ಲೈನ್ (OL) ವಿದ್ಯಾರ್ಥಿ"),L("LMS portal","LMS पोर्टल","LMS ಪೋರ್ಟಲ್")],[L("Books late","किताबें देर से","ಪುಸ್ತಕ ತಡ"),L("eGyanKosh soft copy","eGyanKosh सॉफ्ट कॉपी","eGyanKosh ಸಾಫ್ಟ್ ಕಾಪಿ")]]},
+   {t:"mcq", q:L("Online-mode student, no LMS login yet. What to do?","ऑनलाइन-मोड छात्र, LMS लॉगिन नहीं मिला। क्या करें?","ಆನ್‌ಲೈನ್-ಮೋಡ್ ವಿದ್ಯಾರ್ಥಿ, LMS ಲಾಗಿನ್ ಬಂದಿಲ್ಲ. ಏನು ಮಾಡಬೇಕು?"), o:[L("Email coe@ignou.ac.in","coe@ignou.ac.in पर ईमेल करें","coe@ignou.ac.in ಗೆ ಇಮೇಲ್"),L("Submit at a study centre on paper","अध्ययन केंद्र पर कागज़ पर जमा करें","ಅಧ್ಯಯನ ಕೇಂದ್ರದಲ್ಲಿ ಕಾಗದದಲ್ಲಿ ಸಲ್ಲಿಸಿ"),L("Wait until the exam","परीक्षा तक इंतज़ार करें","ಪರೀಕ್ಷೆವರೆಗೆ ಕಾಯಿರಿ")], a:0}
+  ]}
+ ]},
+{lvl:2, icon:"🤝", color:"#364fc7", title:L("Grievances & smart help","शिकायत और समझदार मदद","ದೂರು ಮತ್ತು ಜಾಣ ಸಹಾಯ"), sub:L("Example: RC Bangalore","उदाहरण: RC बेंगलुरु","ಉದಾಹರಣೆ: RC ಬೆಂಗಳೂರು"),
+ lessons:[
+ {icon:"🤝", title:L("Long-pending problems","लंबे समय से अटकी समस्याएँ","ಬಹುಕಾಲದ ಸಮಸ್ಯೆಗಳು"),
+  learn:[
+   L("Many RCs hold <b>grievance meetings</b>. Example – RC Bangalore: <b>every Thursday 4–4:45 PM online</b> (Google Meet) and <b>first Tuesday of each month, face to face</b>. Check your own RC's website.","कई RC <b>शिकायत बैठकें</b> करते हैं। उदाहरण – RC बेंगलुरु: <b>हर गुरुवार 4–4:45 बजे ऑनलाइन</b> (Google Meet) और <b>हर महीने के पहले मंगलवार, आमने-सामने</b>। अपने RC की वेबसाइट देखें।","ಹಲವು RC ಗಳು <b>ದೂರು ಸಭೆ</b> ನಡೆಸುತ್ತವೆ. ಉದಾ – RC ಬೆಂಗಳೂರು: <b>ಪ್ರತಿ ಗುರುವಾರ 4–4:45 ಆನ್‌ಲೈನ್</b> (Google Meet) ಮತ್ತು <b>ಪ್ರತಿ ತಿಂಗಳ ಮೊದಲ ಮಂಗಳವಾರ ನೇರ</b>. ನಿಮ್ಮ RC ವೆಬ್‌ಸೈಟ್ ನೋಡಿ."),
+   L("Visit your study centre or RC (Mon–Fri, office hours) <b>before</b> writing a complaint against the university.","विश्वविद्यालय के खिलाफ़ शिकायत लिखने <b>से पहले</b> अध्ययन केंद्र या RC जाएँ (सोम–शुक्र, ऑफिस समय)।","ವಿಶ್ವವಿದ್ಯಾಲಯದ ವಿರುದ್ಧ ದೂರು ಬರೆಯುವ <b>ಮೊದಲು</b> ಅಧ್ಯಯನ ಕೇಂದ್ರ ಅಥವಾ RC ಗೆ ಭೇಟಿ ನೀಡಿ (ಸೋಮ–ಶುಕ್ರ, ಕಚೇರಿ ಸಮಯ)."),
+   L("Free help: <b>old question papers</b> on IGNOU's website, IGNOU <b>YouTube</b>, Gyan Darshan, and RC Bangalore notes <b>Kannada lectures on SWAYAM Prabha channel 15</b> (Mon–Fri afternoons).","मुफ्त मदद: इग्नू वेबसाइट पर <b>पुराने प्रश्नपत्र</b>, इग्नू <b>यूट्यूब</b>, ज्ञान दर्शन, और RC बेंगलुरु के अनुसार <b>SWAYAM Prabha चैनल 15 पर कन्नड़ लेक्चर</b> (सोम–शुक्र दोपहर)।","ಉಚಿತ ಸಹಾಯ: ಇಗ್ನೋ ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿ <b>ಹಳೆಯ ಪ್ರಶ್ನೆಪತ್ರಿಕೆ</b>, ಇಗ್ನೋ <b>ಯೂಟ್ಯೂಬ್</b>, ಜ್ಞಾನ ದರ್ಶನ, ಮತ್ತು RC ಬೆಂಗಳೂರು ತಿಳಿಸಿದಂತೆ <b>SWAYAM Prabha ಚಾನಲ್ 15 ರಲ್ಲಿ ಕನ್ನಡ ಪಾಠ</b> (ಸೋಮ–ಶುಕ್ರ ಮಧ್ಯಾಹ್ನ)."),
+   L("RC Bangalore says it has <b>no WhatsApp group or email that collects money</b>. Pay only on the official IGNOU website.","RC बेंगलुरु कहता है कि उसका <b>पैसे लेने वाला कोई व्हाट्सऐप ग्रुप या ईमेल नहीं</b> है। भुगतान सिर्फ इग्नू की आधिकारिक वेबसाइट पर करें।","RC ಬೆಂಗಳೂರು ಹೇಳುತ್ತದೆ: <b>ಹಣ ಸಂಗ್ರಹಿಸುವ ವಾಟ್ಸ್‌ಆ್ಯಪ್ ಗುಂಪು ಅಥವಾ ಇಮೇಲ್ ಇಲ್ಲ</b>. ಪಾವತಿ ಇಗ್ನೋ ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿ ಮಾತ್ರ.")],
+  q:[
+   {t:"mcq", q:L("Your problem is pending for months. What is a good next step?","आपकी समस्या महीनों से अटकी है। अगला अच्छा कदम?","ನಿಮ್ಮ ಸಮಸ್ಯೆ ತಿಂಗಳುಗಳಿಂದ ಬಾಕಿ. ಮುಂದಿನ ಒಳ್ಳೆಯ ಹೆಜ್ಜೆ?"), o:[L("Join your RC's grievance meeting","अपने RC की शिकायत बैठक में जाएँ","ನಿಮ್ಮ RC ದೂರು ಸಭೆಗೆ ಸೇರಿ"),L("Pay a WhatsApp 'helper'","व्हाट्सऐप 'हेल्पर' को पैसे दें","ವಾಟ್ಸ್‌ಆ್ಯಪ್ 'ಸಹಾಯಕ'ನಿಗೆ ಹಣ ಕೊಡಿ"),L("Give up the course","कोर्स छोड़ दें","ಕೋರ್ಸ್ ಬಿಟ್ಟುಬಿಡಿ")], a:0},
+   {t:"tf", q:L("A WhatsApp group says it is from the RC and asks for money to submit your project. This is genuine.","व्हाट्सऐप ग्रुप खुद को RC बताकर प्रोजेक्ट जमा करने के लिए पैसे माँगता है। यह असली है।","ವಾಟ್ಸ್‌ಆ್ಯಪ್ ಗುಂಪು ತಾನು RC ಎಂದು ಹೇಳಿ ಪ್ರಾಜೆಕ್ಟ್ ಸಲ್ಲಿಕೆಗೆ ಹಣ ಕೇಳುತ್ತದೆ. ಇದು ನಿಜ."), a:false, e:L("Pay only on the official IGNOU website. Report such messages.","सिर्फ इग्नू की आधिकारिक वेबसाइट पर भुगतान करें। ऐसे संदेशों की शिकायत करें।","ಇಗ್ನೋ ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿ ಮಾತ್ರ ಪಾವತಿಸಿ. ಇಂತಹ ಸಂದೇಶ ವರದಿ ಮಾಡಿ.")},
+   {t:"mcq", q:L("Where can you find old question papers for practice?","अभ्यास के लिए पुराने प्रश्नपत्र कहाँ मिलेंगे?","ಅಭ್ಯಾಸಕ್ಕೆ ಹಳೆಯ ಪ್ರಶ್ನೆಪತ್ರಿಕೆ ಎಲ್ಲಿ?"), o:[L("IGNOU website (webservices.ignou.ac.in)","इग्नू वेबसाइट (webservices.ignou.ac.in)","ಇಗ್ನೋ ವೆಬ್‌ಸೈಟ್ (webservices.ignou.ac.in)"),L("Only from agents","सिर्फ एजेंट से","ಏಜೆಂಟ್‌ನಿಂದ ಮಾತ್ರ"),L("Nowhere","कहीं नहीं","ಎಲ್ಲೂ ಇಲ್ಲ")], a:0}
+  ]}
+ ]}
+];
+UNITS.push(...LEVEL2);
+
 const WORDS = [
  ["IGNOU", L("Indira Gandhi National Open University – a government open university.","इंदिरा गांधी राष्ट्रीय मुक्त विश्वविद्यालय – एक सरकारी मुक्त विश्वविद्यालय।","ಇಂದಿರಾ ಗಾಂಧಿ ರಾಷ್ಟ್ರೀಯ ಮುಕ್ತ ವಿಶ್ವವಿದ್ಯಾಲಯ – ಸರ್ಕಾರಿ ಮುಕ್ತ ವಿಶ್ವವಿದ್ಯಾಲಯ.")],
  ["Session", L("Your starting batch: January or July.","आपका शुरुआती बैच: जनवरी या जुलाई।","ನೀವು ಸೇರಿದ ಬ್ಯಾಚ್: ಜನವರಿ ಅಥವಾ ಜುಲೈ.")],
@@ -393,6 +525,14 @@ const WORDS = [
  ["Re-evaluation", L("Asking IGNOU to check your answer paper again (fee applies).","इग्नू से उत्तर पुस्तिका दोबारा जाँचने को कहना (फीस लगती है)।","ಉತ್ತರ ಪತ್ರಿಕೆ ಮತ್ತೆ ಪರಿಶೀಲಿಸಲು ಕೇಳುವುದು (ಶುಲ್ಕ ಇದೆ).")],
  ["Re-registration", L("Registering for next year/semester on Samarth. Not automatic.","समर्थ पर अगले साल/सेमेस्टर के लिए रजिस्ट्रेशन। अपने आप नहीं होता।","ಸಮರ್ಥ್‌ನಲ್ಲಿ ಮುಂದಿನ ವರ್ಷ/ಸೆಮಿಸ್ಟರ್ ನೋಂದಣಿ. ತಾನಾಗಿ ಆಗುವುದಿಲ್ಲ.")],
  ["iGRAM", L("IGNOU online complaint (grievance) portal.","इग्नू का ऑनलाइन शिकायत पोर्टल।","ಇಗ್ನೋ ಆನ್‌ಲೈನ್ ದೂರು ಪೋರ್ಟಲ್.")],
+ ["Exam Centre", L("Place where you write the TEE. You choose it in the exam form.","जहाँ TEE देते हैं। परीक्षा फ़ॉर्म में आप चुनते हैं।","TEE ಬರೆಯುವ ಸ್ಥಳ. ಪರೀಕ್ಷಾ ಫಾರ್ಮ್‌ನಲ್ಲಿ ನೀವೇ ಆರಿಸುತ್ತೀರಿ.")],
+ ["OAMS", L("Online Assignment Management System – upload assignments in Samarth → Services.","ऑनलाइन असाइनमेंट सिस्टम – समर्थ → Services में असाइनमेंट अपलोड।","ಆನ್‌ಲೈನ್ ಅಸೈನ್‌ಮೆಂಟ್ ವ್ಯವಸ್ಥೆ – ಸಮರ್ಥ್ → Services ನಲ್ಲಿ ಅಪ್‌ಲೋಡ್.")],
+ ["OPMS", L("Online Project Management System – upload project / dissertation / internship reports.","ऑनलाइन प्रोजेक्ट सिस्टम – प्रोजेक्ट / शोध / इंटर्नशिप रिपोर्ट अपलोड।","ಆನ್‌ಲೈನ್ ಪ್ರಾಜೆಕ್ಟ್ ವ್ಯವಸ್ಥೆ – ಪ್ರಾಜೆಕ್ಟ್ / ಪ್ರಬಂಧ / ಇಂಟರ್ನ್‌ಶಿಪ್ ವರದಿ ಅಪ್‌ಲೋಡ್.")],
+ ["LMS", L("Learning portal for online-mode (OL) students: lms.ignouonline.ac.in","ऑनलाइन-मोड (OL) छात्रों का पोर्टल: lms.ignouonline.ac.in","ಆನ್‌ಲೈನ್-ಮೋಡ್ (OL) ವಿದ್ಯಾರ್ಥಿಗಳ ಪೋರ್ಟಲ್: lms.ignouonline.ac.in")],
+ ["ODL / OL", L("ODL = distance mode (books + study centre). OL = fully online mode (LMS).","ODL = दूरस्थ मोड (किताबें + अध्ययन केंद्र)। OL = पूरा ऑनलाइन मोड (LMS)।","ODL = ದೂರ ಶಿಕ್ಷಣ (ಪುಸ್ತಕ + ಅಧ್ಯಯನ ಕೇಂದ್ರ). OL = ಪೂರ್ಣ ಆನ್‌ಲೈನ್ (LMS).")],
+ ["Admission Status page", L("isms.ignou.ac.in – shows your assignment marks and registered courses.","isms.ignou.ac.in – असाइनमेंट अंक और रजिस्टर्ड कोर्स दिखाता है।","isms.ignou.ac.in – ಅಸೈನ್‌ಮೆಂಟ್ ಅಂಕ, ನೋಂದಾಯಿತ ಕೋರ್ಸ್ ತೋರಿಸುತ್ತದೆ.")],
+ ["Acknowledgement", L("Proof that IGNOU received your online assignment – shown in OAMS and sent by email.","सबूत कि इग्नू को ऑनलाइन असाइनमेंट मिला – OAMS में और ईमेल से।","ಇಗ್ನೋ ಆನ್‌ಲೈನ್ ಅಸೈನ್‌ಮೆಂಟ್ ಪಡೆದ ಸಾಕ್ಷಿ – OAMS ಮತ್ತು ಇಮೇಲ್‌ನಲ್ಲಿ.")],
+ ["Grievance meeting", L("Regular RC meeting (online or in person) to solve long-pending problems.","लंबी अटकी समस्याएँ सुलझाने के लिए RC की नियमित बैठक (ऑनलाइन या आमने-सामने)।","ಬಾಕಿ ಸಮಸ್ಯೆ ಪರಿಹರಿಸಲು RC ಯ ನಿಯಮಿತ ಸಭೆ (ಆನ್‌ಲೈನ್ ಅಥವಾ ನೇರ).")],
  ["Programme guide", L("Book with the rules of your degree. Read it once fully.","आपकी डिग्री के नियमों वाली किताब। एक बार पूरी पढ़ें।","ನಿಮ್ಮ ಪದವಿಯ ನಿಯಮಗಳ ಪುಸ್ತಕ. ಒಮ್ಮೆ ಪೂರ್ತಿ ಓದಿ.")]
 ];
 
@@ -400,6 +540,12 @@ const LINKS = [
  ["https://www.ignou.ac.in", L("Main IGNOU website – news, results, assignments","मुख्य इग्नू वेबसाइट – खबरें, रिज़ल्ट, असाइनमेंट","ಮುಖ್ಯ ಇಗ್ನೋ ವೆಬ್‌ಸೈಟ್ – ಸುದ್ದಿ, ಫಲಿತಾಂಶ, ಅಸೈನ್‌ಮೆಂಟ್")],
  ["https://ignou.samarth.edu.in", L("Samarth – admission, re-registration, hall ticket","समर्थ – दाखिला, री-रजिस्ट्रेशन, हॉल टिकट","ಸಮರ್ಥ್ – ಪ್ರವೇಶ, ಮರು-ನೋಂದಣಿ, ಹಾಲ್ ಟಿಕೆಟ್")],
  ["https://egyankosh.ac.in", L("eGyanKosh – free study books","eGyanKosh – मुफ्त किताबें","eGyanKosh – ಉಚಿತ ಪುಸ್ತಕಗಳು")],
+ ["https://exam.ignou.ac.in", L("Exam form for TEE","TEE परीक्षा फ़ॉर्म","TEE ಪರೀಕ್ಷಾ ಫಾರ್ಮ್")],
+ ["https://www.ignou.ac.in/studentService/download/assignments", L("Download assignment questions","असाइनमेंट सवाल डाउनलोड","ಅಸೈನ್‌ಮೆಂಟ್ ಪ್ರಶ್ನೆ ಡೌನ್‌ಲೋಡ್")],
+ ["https://isms.ignou.ac.in/changeadmdata/AdmissionStatusNew.ASP", L("Admission status & assignment marks","दाखिला स्टेटस और असाइनमेंट अंक","ಪ್ರವೇಶ ಸ್ಥಿತಿ ಮತ್ತು ಅಸೈನ್‌ಮೆಂಟ್ ಅಂಕ")],
+ ["https://gradecard.ignou.ac.in/gradecard/", L("Grade card","ग्रेड कार्ड","ಗ್ರೇಡ್ ಕಾರ್ಡ್")],
+ ["https://webservices.ignou.ac.in/pre-question/", L("Old question papers","पुराने प्रश्नपत्र","ಹಳೆಯ ಪ್ರಶ್ನೆಪತ್ರಿಕೆ")],
+ ["https://lms.ignouonline.ac.in", L("LMS – for online-mode (OL) students","LMS – ऑनलाइन-मोड (OL) छात्रों के लिए","LMS – ಆನ್‌ಲೈನ್-ಮೋಡ್ (OL) ವಿದ್ಯಾರ್ಥಿಗಳಿಗೆ")],
  ["https://igram.ignou.ac.in", L("iGRAM – complaints","iGRAM – शिकायत","iGRAM – ದೂರು")]
 ];
 
@@ -418,9 +564,10 @@ function touchStreak(){
 }
 function liveStreak(){ const t=dayStr(new Date()), y=dayStr(new Date(Date.now()-864e5)); return (S.last===t||S.last===y)?S.streak:0; }
 
-const allLessons = []; UNITS.forEach((u,ui)=>u.lessons.forEach((l,li)=>allLessons.push({u:ui,l:li,id:ui+'-'+li,les:l})));
+const allLessons = []; UNITS.forEach((u,ui)=>u.lessons.forEach((l,li)=>allLessons.push({u:ui,l:li,id:ui+'-'+li,les:l,lvl:u.lvl||1})));
 const isDone = id => !!S.done[id];
-const isOpen = idx => idx===0 || isDone(allLessons[idx-1].id);
+// Each level starts unlocked, so students who know the basics can jump to Level 2.
+const isOpen = idx => idx===0 || allLessons[idx].lvl!==allLessons[idx-1].lvl || isDone(allLessons[idx-1].id);
 
 /* ============ Sound & speech ============ */
 let ac;
@@ -476,7 +623,10 @@ function renderHome(){
    <div class="card" style="display:flex;align-items:center;gap:10px;padding:12px 14px"><span style="font-size:26px">${S.today===dayStr(new Date())&&S.todayN?'✅':'🎯'}</span>
    <b>${S.today===dayStr(new Date())&&S.todayN?T(UI.goalDone):T(UI.goal)}</b><span style="margin-left:auto;color:var(--mut);font-weight:700">${doneN}/${allLessons.length}</span></div>`;
   let idx=0;
+  let lastLvl = 0;
   UNITS.forEach((u)=>{
+    const lv = u.lvl||1;
+    if (lv!==lastLvl){ lastLvl=lv; h += `<div class="lvl"><span>${T(UI['lvl'+lv])}</span><small>${T(UI['lvl'+lv+'d'])}</small></div>`; }
     h += `<div class="unit" style="background:${u.color}"><span class="ui">${u.icon}</span><div><h2>${T(u.title)}</h2><p>${T(u.sub)}</p></div></div><div class="path">`;
     u.lessons.forEach((les,li)=>{
       const a = allLessons[idx], open = isOpen(idx), done = isDone(a.id);
